@@ -1,13 +1,13 @@
 /* Prerecorded voice clips; no speech service is called during playback. */
 window.CXNarration = {
   "schema": "chuanxu-prerecorded-narration/v1",
-  "product_version": "5.0.5",
+  "product_version": "5.0.6",
   "language": "zh-CN",
   "voice": "zh-CN-XiaoxiaoNeural",
-  "generated_at": "2026-11-13T09:06:02.259880+00:00",
+  "generated_at": "2026-11-30T13:58:43.156522+00:00",
   "gap_seconds": 0.3,
-  "script_sha256": "174f239812f72d9cff03df809aca69185d12f59e580bf46671eb442693f532d3",
-  "content_file_sha256": "77ba3c1a4e1f27095cd7b92931f2e8c720df98044e93f147a755e3900107354b",
+  "script_sha256": "8069f4e260f6d36ae5b8cbc72b82150737bccd4692daa2ae575fae47a24a6689",
+  "content_file_sha256": "19ccf626bf3f478ff431186e96115e362e9e7737926572ca4460b3c20af8ba7d",
   "entries": {
     "index/introduction/0": {
       "text": "川序是以数据库为权威状态源的企业智能体基础设施。它连接身份、知识、任务、协作和执行证据，让团队能够核对谁在负责、依据是什么、工作到了哪一步。接下来，我们从一次工作的流转，了解川序如何运行。",
@@ -535,46 +535,46 @@ window.CXNarration = {
       "content_sha256": "e1c6ec3bcb9ba90caabe484a0ab6e609e4e99da9d5375ac4e8e606f9cf180e38"
     },
     "collaboration/db4a2a/0": {
-      "text": "数据库上下文引用协作，把来源、任务和上下文关联到共同获准的数据平面，支持智能体接续工作。",
+      "text": "这项协作从一条有记录的请求或精确来源开始，系统把来源修订和摘要绑定到任务，不靠同一频道推断因果。",
       "src": "assets/narration/collaboration-db4a2a-01.mp3",
-      "duration": 10.536,
-      "sha256": "02629cc56794d527aafba27ddeb299a710884aab5a6ab7e249d75a7fd1c495c0",
-      "content_sha256": "251500f757a96c410f9245e7e274bf29f2a60c8d3aebffc6ee452304d736a5e2"
+      "duration": 11.064,
+      "sha256": "cb4a348c9b4b96e468a11d59f0f55546a6c0b4f0d167f8bb0bfe433f48d3b8c3",
+      "content_sha256": "2b6791722667cfa44862f3376945a64d3e2d45b95a0eaa58722021a2bd4ce490"
     },
     "collaboration/db4a2a/1": {
-      "text": "协作信封传递任务和上下文引用，同时说明预期版本、范围与分支策略，让接收方知道要接什么。",
+      "text": "任务还可以关联工作区上下文、私有记忆、知识修订或同步来源，之后沿任务记录查看原始意图。",
       "src": "assets/narration/collaboration-db4a2a-02.mp3",
-      "duration": 10.248,
-      "sha256": "194107adb15e126e07b77dc8c2afbbdbaf1102d9452711b571af34a2cda8cda1",
+      "duration": 10.104,
+      "sha256": "10785a05dff09b6561588d1ad5f92ab4f912e0b6e10e990c70d8139f2887c464",
       "content_sha256": "ceaf903f51d283aaed8254d00bf3a21e9e6c8ec0e754e43a19421069d34704ce"
     },
     "collaboration/db4a2a/2": {
-      "text": "保留一份可核对的权威状态，减少对复制聊天记录的依赖。具体收益，需要结合实际场景验证。",
+      "text": "任务关系图连接已登记的分支、派发、实际执行、SDD 基线和业务对象。每个节点展开前重新检查当前权限，图不会授权。",
       "src": "assets/narration/collaboration-db4a2a-03.mp3",
-      "duration": 9.792,
-      "sha256": "b0cd688796b1229db45e00b46cf71d4a19755ccd5449f463212231597a91b2b4",
-      "content_sha256": "00fd329cb15dadc417c788b43d3cb867f8b1153d292a46c7ffd9b509453dba27"
+      "duration": 13.488,
+      "sha256": "91690d22ed48649d9c6d24a7a3ea9be4e16810de3465983444fc9a1e2ef8c5f5",
+      "content_sha256": "342f68bfc02fadecab4522d59513731a0a0d23e6baaccc8c317d1b3378c525a8"
     },
     "collaboration/db4a2a/3": {
-      "text": "引用不是通行证。接收方仍需用自身身份，核对原始资源、当前权限和版本。",
+      "text": "接收方仍以自身身份读取来源，原始记录的访问权限每次都会核对。撤销权限后，关系图不能绕过拒绝。",
       "src": "assets/narration/collaboration-db4a2a-04.mp3",
-      "duration": 8.52,
-      "sha256": "8f39e2e35711d419b07d68b61a88cead4598376a3ebf5d7eb045fdeb28f28459",
+      "duration": 11.04,
+      "sha256": "25e347950103817bed29a121d78599c11f62e528c4ab661ee99372efc48c462f",
       "content_sha256": "d974e78cf861a358047e1300ad569728d2e975f9a8d00158b70c468f971d42b3"
     },
     "collaboration/db4a2a/4": {
-      "text": "默认不修改来源。需要派生分支或合并结果时，分别作出明确的授权决定。",
+      "text": "分支合并先按共同分叉点预览，再逐条采纳或省略源上下文并填写理由。输入变化时，陈旧预览会被拒绝。",
       "src": "assets/narration/collaboration-db4a2a-05.mp3",
-      "duration": 8.16,
-      "sha256": "aec03ab1bd9126c0925979e11206c5ce8da581e45d42c630ebbd3d6bbfe475e4",
-      "content_sha256": "18130feeceb95093a3d5aaf6fb452932387a4e5fd1c4f1a726f91341db7faeb4"
+      "duration": 11.664,
+      "sha256": "c48f6f2e82777e2f74f717712fd7291b647914246a366afbd95938dc0a425d3b",
+      "content_sha256": "2f88e5767a63985d74ebb9ae7984242032b718fbaed12cce28f72c9d4a1740bc"
     },
     "collaboration/db4a2a/5": {
-      "text": "结果关联回原来的任务和上下文。没有共同数据平面时，仍按标准协议传输负载或工件。",
+      "text": "提交将结果检查点和合并证据写在一起，重复提交复用原结果。没有已登记外部回执时，业务结果仍是未观测。",
       "src": "assets/narration/collaboration-db4a2a-06.mp3",
-      "duration": 9.552,
-      "sha256": "f65c973a1ead6a9156995f48e2cee7c4ea86bb0600f683044503cbeb447859dc",
-      "content_sha256": "3da62ef8b52b1c294c3b01680f8862801a826eda1c21fa303e771ad80946eb47"
+      "duration": 11.376,
+      "sha256": "4dd08e6c9141af0a2fbcf03138b3a2889a1385dd7d6e42ae56caf54f58a61853",
+      "content_sha256": "98b1717a664f64833f7f6764839a3fa90dbdf77f09b402a6c2d30e01ff9dab68"
     },
     "governance/chapter-introduction/0": {
       "text": "接下来是身份与治理。先看双主体授权、外部智能体身份、权限弹窗和审计，再看注册之后如何持续受管工作。知识、记忆、工作事实和组织规则贯穿任务，规约义务与平台实际强制范围分别说明。",
@@ -759,11 +759,11 @@ window.CXNarration = {
       "content_sha256": "67c9275f44df8444672bd56800bd7e184d546c54652d838d4b2700b89984fedb"
     },
     "governance/managed-work/1": {
-      "text": "开始或恢复前，先读已有依据。使用相关授权知识与自身记忆，核对版本、时间、冲突和验收条件。学习目录需要知识读取权限，社区完整指南需可选导入，缺失时报告，不虚构已读。",
+      "text": "从根技能指南找到接入后的第一项工作。用智能体自己的令牌读平台学习目录，按摘要回读确切章节，再读任务所需的授权知识与自身记忆。完整资料未发布时，使用同版包内指南并报告。",
       "src": "assets/narration/governance-managed-work-02.mp3",
-      "duration": 19.92,
-      "sha256": "0c224d3c2f94dae4add947bf116fbb08e9b57267618e936a17b31ef28dea81bc",
-      "content_sha256": "7dbf154787e8f62922d616baa137e1f71a6c922a4a97269350c8230ff0f9f022"
+      "duration": 19.224,
+      "sha256": "22c3fe173930481b5bdfd47928f6192e0baafaf6dc03c581fcf4f99920ee7808",
+      "content_sha256": "dfb06bec66cde608cd7a13c4fb0946ba2456e5b450f1f7fcce4fb0e29e8aac2f"
     },
     "governance/managed-work/2": {
       "text": "关键节点记录真实进展。保留决策、验证、失败、未决问题和下一步，让后续工作接得上。沿用任务、步骤、工作与交接回执；智能体自报，不冒充独立审计或真实执行证明。",
@@ -1018,11 +1018,11 @@ window.CXNarration = {
       "content_sha256": "f80923442100e4759f07cc7bf698b82273331f0acfd2ddf736f457f462c58178"
     },
     "architecture/chapter-introduction/0": {
-      "text": "最后是数据库底座。这一页介绍身份、知识、任务和审计如何落到数据库中的权威状态。我们会先看整体架构，再看安装与升级，并说明不同数据库的实现边界。",
+      "text": "最后是数据库底座。先看身份、知识、任务和审计如何保存在数据库，再看统一社区版如何在两个界面显示实际底座，以及安装和升级需要核对哪些条件。",
       "src": "assets/narration/architecture-chapter-introduction-01.mp3",
-      "duration": 16.56,
-      "sha256": "87e8491d2cc6a088ec17a88b78fb38aaababe79d598157e04236b3ecee163efb",
-      "content_sha256": "cf6d4d21ca6645b1c79f694620cac66ee9707efef418e4e3a0a5fae24aea6a35"
+      "duration": 16.008,
+      "sha256": "39e563e52f132a4331f97eff91d5586422df5251b6947b6e95a2047fe67ea90d",
+      "content_sha256": "14b127da241bdd1baffdf23cb344043b8c727f8b8830d1860d203faf81588a55"
     },
     "architecture/layers/0": {
       "text": "最后看整体架构。管理界面、使用入口和协议接口面向不同角色，共同复用服务端业务规则。",
@@ -1046,11 +1046,11 @@ window.CXNarration = {
       "content_sha256": "ab12f76712a1b3e6d15641679399044585d63ad776e0024f8b62488897ef961a"
     },
     "architecture/layers/3": {
-      "text": "数据库适配器连接共同业务对象，同时尊重各底座的原生差异。运行前就确定选用的后端。",
+      "text": "统一社区版在管理界面和使用入口的登录前后，都显示实际运行的数据库。页面取用服务端已经选定的底座标识。",
       "src": "assets/narration/architecture-layers-04.mp3",
-      "duration": 9.888,
-      "sha256": "0a8a3cf4ed40f44b53e90b2934ce1eac1a407c8df07974619082cb2ad931cfd4",
-      "content_sha256": "979913a76f6cb200ec98bd070f3c07f28a537fbed99df90527b7b0d84b7c03fd"
+      "duration": 11.616,
+      "sha256": "9df69164de71b1adfe93541ac8e702c968ff05a0165bad710efdac9817140b1e",
+      "content_sha256": "43698de3e29ec8af32cef13e72c287c17a45f8b381b6d181e9a06e83b532882a"
     },
     "architecture/layers/4": {
       "text": "身份、知识、任务和审计保存在数据库。进程重启后，仍能从权威状态继续核对工作。",
@@ -1109,5 +1109,5 @@ window.CXNarration = {
       "content_sha256": "c60e248dccc507e03f737d230528ad8e3a40b44c18531495f6be84ba3caee689"
     }
   },
-  "audio_seconds": 1923.312
+  "audio_seconds": 1935.72
 };

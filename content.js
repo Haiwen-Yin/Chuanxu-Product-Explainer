@@ -1,4 +1,4 @@
-/* Product explanations based on the Chuanxu v5.0.5 implementation and product guides. */
+/* Product explanations based on the Chuanxu v5.0.6 implementation and product guides. */
 (() => {
   const node = (id, title, sub, icon = 'box') => ({ id, title, sub, icon });
   const step = (title, business, technical, active, event) => ({ title, business, technical, active: active.split(' '), event });
@@ -139,13 +139,13 @@
           step('迭代有边界，恢复也有预算。','按测试、人工或指定评价方式判断下一轮，达到条件即停止。','次数、Token、时间与停止条件共同约束；重启或分叉不重置处理预算。','loop','LOOP → bounded iteration'),
           step('把实际发生的事留下来。','节点结果、检查点与失败分开记录，便于查验和恢复。','未知外部副作用先查询真实状态；逻辑去重不保证任意远程系统恰好执行一次。','result','RUN → evidence committed'),
         ]),
-        scene('db4a2a', '共享上下文协作', 'Agent 传递一个小信封，接收者再读取获准的上下文。', [node('agentA','Agent A','发起已授权工作','user'),node('envelope','创建任务信封','Task ID · Context Ref','send'),node('db','数据库权威上下文','版本 · 摘要 · 分支','database'),node('agentB','Agent B','以自身身份读取','user'),node('branch','明确分支策略','默认只读 · 派生需授权','branches'),node('receipt','关联结果回执','原 Task · 原上下文','check')], [
-          step('把工作关联到共同的数据平面。','来源、任务和上下文保留在获准的数据库中。','DB4A2A 是数据库上下文引用协作模式；不替代标准 A2A。','agentA','DISPATCH → authorized source'),
+        scene('db4a2a', '共享上下文协作', '从精确任务来源到分支决定、结果检查点和关系复查。', [node('agentA','Agent A','请求 · 来源修订','user'),node('envelope','创建任务信封','Task · Context Ref','send'),node('db','数据库权威记录','来源 · 分支 · 运行','database'),node('agentB','Agent B','以自身身份读取','user'),node('branch','预览分支差异','逐条采纳 / 省略','branches'),node('receipt','合并检查点与回执','原 Task · 结果引用','check')], [
+          step('把工作关联到共同的数据平面。','来源、任务和上下文保留在获准的数据库中。','任务可保留原始消息或精确来源修订；没有来源记录时保留缺口，不从同一频道或 Trace 推断因果。','agentA','DISPATCH → authorized source'),
           step('传引用，也传清楚预期。','信封包含任务、上下文、摘要、预期版本与范围。','task_id、context_ref、snapshot_digest、expected_version、scope_ref 与 branch_policy 绑定协作契约。','envelope','ENVELOPE → precise references'),
-          step('保留一份权威状态。','接收者可以核对来源，而不必依赖复制过来的整段聊天。','共享上下文依赖共同获准的数据平面；收益由实际场景验证，不承诺统一节省比例。','db','SOURCE → authoritative revision'),
+          step('保留一份权威状态。','接收者可以核对来源，而不必依赖复制过来的整段聊天。','有界属性图沿任务、分支、派发与结果记录展开；它是只读投影，不授予权限，也不证明记录之外的因果。','db','SOURCE → authoritative revision'),
           step('引用不会授予权限。','Agent B 只能读取自己当前获准的材料。','读取时重新核对原资源、身份与版本；不能借 Owner 或另一方凭证读取。','agentB','READ → recipient authority'),
-          step('默认不改来源，派生要有决定。','需要工作分支时明确授权，合并回原分支也单独决定。','分支策略、派发记录和原始上下文保持一致。','branch','BRANCH → explicit policy'),
-          step('结果仍然回到原工作。','Task、上下文与结果关联，继续工作的 Agent 可核对真实进展。','无共同数据平面时，仍使用 A2A 的负载或工件传输方式。','receipt','RECEIPT → original work linked'),
+          step('默认不改来源，派生要有决定。','需要工作分支时明确授权，合并回原分支也单独决定。','先按共同分叉点预览，再逐条采纳或省略并填写理由；输入变化时要求重新预览，结果检查点与合并证据一并提交。','branch','BRANCH → explicit policy'),
+          step('结果仍然回到原工作。','Task、上下文与结果关联，继续工作的 Agent 可核对真实进展。','合并记录关联原任务、来源摘要和结果检查点；没有已登记的外部回执时，业务结果仍保持未观测。','receipt','RECEIPT → original work linked'),
         ]),
       ],
       experiment: { title: '一条迟到的结果，可以写入吗？', copy: 'Worker 的执行权和目标版本必须仍然有效。', type: 'collaboration', toggles: ['Worker 租约仍有效', '目标版本与预期一致', '结果来源授权仍有效'] },
@@ -249,13 +249,13 @@
       cards: [card('book','Skill-first','先发现能力，再加载任务需要的具体内容。','元数据、精确版本与运行权限分开核验。'),card('plug','MCP 与 A2A','通过明确版本和操作范围接入外部能力。','Streamable HTTP、有界 JSON 任务和有限状态 SSE 按契约使用。'),card('nodes','框架运行','按验证过的固定版本连接框架运行环境。','LangGraph 1.2.12、依赖摘要与经验证 Linux rootfs；不等于任意框架托管。'),card('key','签名与分发','验证实际包，再区分接收、确认与激活。','服务端核验归档签名，需要独立信任公钥；摘要不等于签名。')],
     },
     architecture: {
-      headline: ['以数据库为底座，', '让运行状态有根。'], intro: '把身份、知识、任务和审计放回权威数据层。共同的业务对象由适配器连接不同底座，检索与安全尊重各数据库的原生差异。', tags: ['Oracle', 'PostgreSQL', 'YashanDB'], question: '从界面到执行，哪一层保存真实状态？',
+      headline: ['以数据库为底座，', '让运行状态有根。'], intro: '数据库保存身份、知识、任务和审计。统一社区版在 Dashboard 和 Portal 显示实际运行的底座。不同适配器保留各数据库的原生检索与安全机制。', tags: ['Oracle', 'PostgreSQL', 'YashanDB'], question: '从界面到执行，哪一层保存真实状态？',
       scenes: [
         scene('layers','整体架构','点击架构中的节点，查看每层的职责。',[node('entry','人机交互与接入','Dashboard · Portal · API','message'),node('control','平台控制面','身份 · 策略 · 候选 · 任务','shield'),node('runtime','受控执行','Agent · Model · Tool','nodes'),node('adapter','数据库适配器','共同对象 · 原生差异','plug'),node('database','权威数据层','实体 · 修订 · 关系 · 审计','database'),node('projection','检索与投影','关系 · 向量 · 全文 · 图','search')],[
           step('入口服务于人，也服务于 Agent。','Dashboard 管理平台，Portal 面向使用，API 与协议服务接入。','多入口复用服务端授权和业务规则；界面显示不等于获得执行权。','entry','ENTRY → shared service rules'),
           step('控制面管理身份、状态与决定。','组织、资源、任务、审批和发布都可以查到具体对象。','业务对象是权威状态，不能用自然语言总结代替。','control','CONTROL → authoritative decisions'),
           step('模型和工具参与受控工作。','每次执行关联当前授权、来源、尝试与回执。','实际主机隔离条件、凭证、租约与 fencing 决定能否派发。','runtime','RUNTIME → governed execution'),
-          step('适配共同目标，也尊重原生差异。','选择底座后，由对应适配器实现业务与权限目标。','进程在导入驱动前固定后端；冲突配置在连接前拒绝。','adapter','ADAPTER → selected backend'),
+          step('在界面核对实际运行的数据库。','统一社区版在 Dashboard 和 Portal 登录前后显示实际底座。','进程在导入驱动前固定后端，页面使用服务端返回的适配器身份。','adapter','ADAPTER → selected backend'),
           step('真实状态，保存在数据库。','身份、知识修订、任务、租约和审计关联起来，进程重启仍有依据。','原生实体与关系保持权威；外部模型不是业务状态数据库。','database','DATABASE → source of truth'),
           step('投影用于检索，不取代原始依据。','关系图、全文与向量为授权数据提供查询视角。','属性图投影可重建，不独立授予权限；属性图与执行图用途不同。','projection','PROJECTION → rebuildable view'),
         ], { layout: 'architecture' }),
@@ -290,7 +290,7 @@
     node('respect','接受组织管理','模型 · 工具 · 审批 · 撤销','lock'),node('finish','按回执交付','完成 · 部分 · 受阻 · 未知','check'),
   ],[
     step('注册之后，把规约接到每次工作里。','运行方须将受管规约纳入可信配置和任务钩子；不能把激活成功当作接入完成。','这是接入方义务。平台约束收到的请求，不能强迫绕过平台的外部进程调用接口。','adopt','ADOPT → trusted operating configuration'),
-    step('开始或恢复前，先读已有依据。','使用相关授权知识和自身记忆，核对版本、时间、冲突和任务验收条件。','Agent Bearer 学习目录需要 knowledge.read；完整社区学习资料需可选导入，缺失时报告，不虚构已读。','read','READ → relevant authorized sources'),
+    step('从根 Skill 找到接入后的第一项工作。','先按角色读取平台学习章节，再读取该任务的授权知识与自身记忆。','用 Agent 自己的令牌读取目录和指定摘要的章节；完整社区资料未发布时，使用同版包内指南并报告。','read','READ → relevant authorized sources'),
     step('在关键节点，记录真实进展。','保留决策、验证、失败、未决问题和下一步，让后续工作可以接续。','复用 Task、Step、Work 和交接回执；自报观察不冒充独立审计或实际执行证明。','record','CHECKPOINT → actual work facts'),
     step('有必要的上下文，及时存为记忆。','无需等用户说记住；按保留规则保存可复用私有记忆，不保存凭据、无关隐私或隐藏推理。','使用独立 Memory 接口和幂等键，写后按家族回读；无需频道，共享内容仍走候选与审核。','remember','MEMORY → private version and readback'),
     step('企业内部接入，就应遵守组织规则。','接受责任人、安全域、模型工具、审批和撤销管理。必需能力缺失时阻断受影响动作并报告。','不得换凭据、换域或新实例绕过；可信运行配置和外部出口控制需由运行方落实，不能仅靠说明文字。','respect','POLICY → obey current organizational authority'),
@@ -302,5 +302,5 @@
       technical: `依次介绍：${pages[chapter.id].scenes.map(scene => scene.name).join('、')}。`,
       active: [], event: 'CHAPTER INTRODUCTION' }],
   }]));
-  window.CX = { chapters, pages, overview, introduction, chapterIntroductions, version: '5.0.5' };
+  window.CX = { chapters, pages, overview, introduction, chapterIntroductions, version: '5.0.6' };
 })();
