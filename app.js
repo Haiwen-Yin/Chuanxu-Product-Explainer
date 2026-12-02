@@ -296,7 +296,7 @@
         const outcomes=[['UNOBSERVED','先核对远端，保持未知。','暂不盲目重发。客户端超时不证明 Provider 已停止，原请求未确认结束前保留占用。'],['RECONCILED','读取已完成结果，再决定下一步。','核对真实请求和结果；是否需要新动作，由具体业务状态和批准决定。'],['NOT SENT','可以评估一次有界的新派发。','重新核验当前授权、精确版本、预算与容量；确认未发送不自动授予重试权。']];
         [status,title,copy]=outcomes[selectedOption];blocked=selectedOption===0;
       }else if(e.type==='architecture'){
-        const dbs=[['POSTGRESQL','受限 Owner 与强制 RLS','专用数据库、登录角色及身份映射；确认所需扩展与索引，拒绝超级用户、BYPASSRLS 或 Owner 回退绕过。'],['ORACLE','独立 PDB 与原生身份授权','准备应用 Owner、原生 End User、上下文、Data Role 与 Data Grant；按版本确认 Text、向量与 DBA 前置条件。'],['YASHANDB','独立用户与受限数据投影','准备独立 PDB、对象授权与会话身份；核对驱动、客户端与检索能力，不照搬 Oracle 的安全语义。']];
+        const dbs=[['POSTGRESQL','受限 Owner 与强制 RLS','专用数据库、登录角色及身份映射；确认所需扩展与索引，拒绝超级用户、BYPASSRLS 或 Owner 回退绕过。'],['ORACLE','独立 PDB 与原生身份授权','准备应用 Owner、原生 End User、上下文、Data Role 与 Data Grant；按版本确认 Text、向量与 DBA 前置条件。'],['YASHANDB','YashanDB 23.5.8 及以上版本','从川序 v5.0.6 开始，崖山企业版和选用崖山底座的统一社区版均要求此版本。使用更早版本时请先升级数据库。已在 AI Edition 23.5.8.100 验证属性图创建权限预检和授权知识全文评分。']];
         [status,title,copy]=dbs[selectedOption];
       }
       result.querySelector('.result-status').textContent=status;result.querySelector('.result-status').classList.toggle('blocked',blocked);

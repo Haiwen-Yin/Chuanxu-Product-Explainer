@@ -141,9 +141,9 @@
         ]),
         scene('db4a2a', '共享上下文协作', '从精确任务来源到分支决定、结果检查点和关系复查。', [node('agentA','Agent A','请求 · 来源修订','user'),node('envelope','创建任务信封','Task · Context Ref','send'),node('db','数据库权威记录','来源 · 分支 · 运行','database'),node('agentB','Agent B','以自身身份读取','user'),node('branch','预览分支差异','逐条采纳 / 省略','branches'),node('receipt','合并检查点与回执','原 Task · 结果引用','check')], [
           step('把工作关联到共同的数据平面。','来源、任务和上下文保留在获准的数据库中。','任务可保留原始消息或精确来源修订；没有来源记录时保留缺口，不从同一频道或 Trace 推断因果。','agentA','DISPATCH → authorized source'),
-          step('传引用，也传清楚预期。','信封包含任务、上下文、摘要、预期版本与范围。','task_id、context_ref、snapshot_digest、expected_version、scope_ref 与 branch_policy 绑定协作契约。','envelope','ENVELOPE → precise references'),
+          step('传引用，也传清楚预期。','信封包含任务、上下文、摘要、预期版本与范围。','任务 ID、上下文引用、摘要、预期版本、范围与分支策略共同绑定协作契约。无效引用或分支请求返回 HTTP 400。','envelope','ENVELOPE → precise references'),
           step('保留一份权威状态。','接收者可以核对来源，而不必依赖复制过来的整段聊天。','有界属性图沿任务、分支、派发与结果记录展开；它是只读投影，不授予权限，也不证明记录之外的因果。','db','SOURCE → authoritative revision'),
-          step('引用不会授予权限。','Agent B 只能读取自己当前获准的材料。','读取时重新核对原资源、身份与版本；不能借 Owner 或另一方凭证读取。','agentB','READ → recipient authority'),
+          step('让接收 Agent 读取这一条上下文。','在智能体业务权限中为 Agent B 设置所需的 ASSIGNED 工作区读取权限。','打开“单条上下文读取授权”，填写工作区 ID、上下文 ID 和修改原因，选择“授予读取”并保存。协作结束后可在此撤销。','agentB','READ → recipient authority'),
           step('默认不改来源，派生要有决定。','需要工作分支时明确授权，合并回原分支也单独决定。','先按共同分叉点预览，再逐条采纳或省略并填写理由；输入变化时要求重新预览，结果检查点与合并证据一并提交。','branch','BRANCH → explicit policy'),
           step('结果仍然回到原工作。','Task、上下文与结果关联，继续工作的 Agent 可核对真实进展。','合并记录关联原任务、来源摘要和结果检查点；没有已登记的外部回执时，业务结果仍保持未观测。','receipt','RECEIPT → original work linked'),
         ]),

@@ -4,10 +4,10 @@ window.CXNarration = {
   "product_version": "5.0.6",
   "language": "zh-CN",
   "voice": "zh-CN-XiaoxiaoNeural",
-  "generated_at": "2026-11-30T13:58:43.156522+00:00",
+  "generated_at": "2026-12-02T07:47:47.235770+00:00",
   "gap_seconds": 0.3,
-  "script_sha256": "8069f4e260f6d36ae5b8cbc72b82150737bccd4692daa2ae575fae47a24a6689",
-  "content_file_sha256": "19ccf626bf3f478ff431186e96115e362e9e7737926572ca4460b3c20af8ba7d",
+  "script_sha256": "97910351d28898e07b104f428cdcd528d3c477375147933c948e53e8a1cd11e6",
+  "content_file_sha256": "93fb0eb8567b458962d3230df0b17fb9ed08ac072f26e45024d0eb4f47242f72",
   "entries": {
     "index/introduction/0": {
       "text": "川序是以数据库为权威状态源的企业智能体基础设施。它连接身份、知识、任务、协作和执行证据，让团队能够核对谁在负责、依据是什么、工作到了哪一步。接下来，我们从一次工作的流转，了解川序如何运行。",
@@ -546,7 +546,7 @@ window.CXNarration = {
       "src": "assets/narration/collaboration-db4a2a-02.mp3",
       "duration": 10.104,
       "sha256": "10785a05dff09b6561588d1ad5f92ab4f912e0b6e10e990c70d8139f2887c464",
-      "content_sha256": "ceaf903f51d283aaed8254d00bf3a21e9e6c8ec0e754e43a19421069d34704ce"
+      "content_sha256": "99a70f46c7bff29e2f7e84233ca3e38de34c1ada40c379973b16b36f31ca0203"
     },
     "collaboration/db4a2a/2": {
       "text": "任务关系图连接已登记的分支、派发、实际执行、SDD 基线和业务对象。每个节点展开前重新检查当前权限，图不会授权。",
@@ -556,11 +556,11 @@ window.CXNarration = {
       "content_sha256": "342f68bfc02fadecab4522d59513731a0a0d23e6baaccc8c317d1b3378c525a8"
     },
     "collaboration/db4a2a/3": {
-      "text": "接收方仍以自身身份读取来源，原始记录的访问权限每次都会核对。撤销权限后，关系图不能绕过拒绝。",
+      "text": "在智能体业务权限中，为接收方设置分配范围的工作区读取权限。打开单条上下文读取授权，填入工作区和上下文的编号，授予读取权限。协作结束后可在这里撤销。",
       "src": "assets/narration/collaboration-db4a2a-04.mp3",
-      "duration": 11.04,
-      "sha256": "25e347950103817bed29a121d78599c11f62e528c4ab661ee99372efc48c462f",
-      "content_sha256": "d974e78cf861a358047e1300ad569728d2e975f9a8d00158b70c468f971d42b3"
+      "duration": 17.616,
+      "sha256": "37dcf0c86433b2fd15bab04c06df34105cdb04c87c633648a45f7503884816c4",
+      "content_sha256": "85c9d962611f86718975e0ea93acc4acf44b77533a6e0daab70f2f0fdc0c46ef"
     },
     "collaboration/db4a2a/4": {
       "text": "分支合并先按共同分叉点预览，再逐条采纳或省略源上下文并填写理由。输入变化时，陈旧预览会被拒绝。",
@@ -1109,5 +1109,5 @@ window.CXNarration = {
       "content_sha256": "c60e248dccc507e03f737d230528ad8e3a40b44c18531495f6be84ba3caee689"
     }
   },
-  "audio_seconds": 1935.72
+  "audio_seconds": 1942.296
 };
