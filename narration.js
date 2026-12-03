@@ -4,10 +4,10 @@ window.CXNarration = {
   "product_version": "5.0.6",
   "language": "zh-CN",
   "voice": "zh-CN-XiaoxiaoNeural",
-  "generated_at": "2026-12-02T07:47:47.235770+00:00",
+  "generated_at": "2026-12-02T12:48:45.148743+00:00",
   "gap_seconds": 0.3,
-  "script_sha256": "97910351d28898e07b104f428cdcd528d3c477375147933c948e53e8a1cd11e6",
-  "content_file_sha256": "93fb0eb8567b458962d3230df0b17fb9ed08ac072f26e45024d0eb4f47242f72",
+  "script_sha256": "ccdfbbeed20e19099063040de2981896ae14df47283bbaeba66608eee1bf2eff",
+  "content_file_sha256": "886d6146a0d55f3dde20434ca6ec03adbe0f320dc7d20f8ff96beb0cf27dedd4",
   "entries": {
     "index/introduction/0": {
       "text": "川序是以数据库为权威状态源的企业智能体基础设施。它连接身份、知识、任务、协作和执行证据，让团队能够核对谁在负责、依据是什么、工作到了哪一步。接下来，我们从一次工作的流转，了解川序如何运行。",
@@ -549,11 +549,11 @@ window.CXNarration = {
       "content_sha256": "99a70f46c7bff29e2f7e84233ca3e38de34c1ada40c379973b16b36f31ca0203"
     },
     "collaboration/db4a2a/2": {
-      "text": "任务关系图连接已登记的分支、派发、实际执行、SDD 基线和业务对象。每个节点展开前重新检查当前权限，图不会授权。",
+      "text": "任务关系图连接已登记的分支、派发、实际执行、SDD 基线和业务对象。获准读取任务的审阅者还能核对精确派发的发送方、接收方、上下文引用和快照摘要；上下文正文仍按独立权限读取。每个节点展开前重新检查当前权限，图不会授权。",
       "src": "assets/narration/collaboration-db4a2a-03.mp3",
-      "duration": 13.488,
-      "sha256": "91690d22ed48649d9c6d24a7a3ea9be4e16810de3465983444fc9a1e2ef8c5f5",
-      "content_sha256": "342f68bfc02fadecab4522d59513731a0a0d23e6baaccc8c317d1b3378c525a8"
+      "duration": 25.56,
+      "sha256": "9d6032ebec61239f23c3f2aab0768cce51b40f2e654b13892af8f6799f7b0cf8",
+      "content_sha256": "55fe2ca6dc7f7b943609f480e72b952d77d5f4347ebadcfc3c54e267ac31190c"
     },
     "collaboration/db4a2a/3": {
       "text": "在智能体业务权限中，为接收方设置分配范围的工作区读取权限。打开单条上下文读取授权，填入工作区和上下文的编号，授予读取权限。协作结束后可在这里撤销。",
@@ -1109,5 +1109,5 @@ window.CXNarration = {
       "content_sha256": "c60e248dccc507e03f737d230528ad8e3a40b44c18531495f6be84ba3caee689"
     }
   },
-  "audio_seconds": 1942.296
+  "audio_seconds": 1954.368
 };
