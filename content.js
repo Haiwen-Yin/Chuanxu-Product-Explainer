@@ -118,12 +118,12 @@
         ]),
       ],
       experiment: { title: '共享知识，什么时候可以发布？', copy: '切换条件，观察入库与共享之间的区别。', type: 'knowledge', toggles: ['来源与责任信息完整', '独立审核已通过', '共享范围已获授权'] },
-      cards: [card('search', '检索与引用', '按授权范围寻找适用的原文，回答可回到精确来源。', '关系、向量、全文、标签和有界图关系按需融合；引用读取再次鉴权。'), card('file', '入库与发布', '从用途、来源和质量预览开始，保留审核与发布过程。', '草稿、候选、独立审核、私有晋升与共享授权分别管理。'), card('clock', '时态记忆', '保留发生、观察和适用时间，让旧事实与新修订有据可查。', '不可变修订、冲突关系与后继版本共同表达沿革。'), card('layers', '工作便笺与资产', '留下工作进度，按需加载下一次任务真正需要的材料。', '来源绑定、精确版本、期限与上下文预算共同约束。')],
+      cards: [card('search', '检索与引用', '按授权范围寻找适用的原文，回答可回到精确来源。', '关系、向量、全文、标签和有界图关系按需融合；撤销 knowledge.read 后，已有 Gateway 令牌再读知识会收到 HTTP 403。'), card('file', '入库与发布', '从用途、来源和质量预览开始，保留审核与发布过程。', '草稿、候选、独立审核、私有晋升与共享授权分别管理。'), card('clock', '时态记忆', '保留发生、观察和适用时间，让旧事实与新修订有据可查。', '不可变修订、冲突关系与后继版本共同表达沿革。'), card('layers', '工作便笺与资产', '留下工作进度，按需加载下一次任务真正需要的材料。', '来源绑定、精确版本、期限与上下文预算共同约束。')],
     },
     collaboration: {
       headline: ['任务可以接续，', '责任始终清楚。'], intro: '把对话延伸为持续工作：谁正在做、依据哪个版本、交给谁、完成了什么，都落在可追溯的记录里。', tags: ['Task · Graph · Loop', 'Work · Handoff', 'DB4A2A'], question: '当工作跨越多个 Agent，如何不断线？',
       scenes: [
-        scene('handoff', '责任交接', '用一次研发问题交接，解释 Work 与 Handoff 怎样保持连续。', [node('goal','建立 Work','目标 · 责任 · 验收','flag'),node('task','关联 Task','步骤 · 结果 · 版本','list'),node('offer','提出交接','精确修订 · 待接收','send'),node('accept','接收者确认','以自身权限读取','user'),node('execute','继续工作','便笺 · 决策 · 证据','nodes'),node('receipt','结果与验收','回执 ≠ 自动业务批准','check')], [
+        scene('handoff', '责任交接', '起草 Agent 保存检查点后，复核 Agent 从这里接手。分支树将交接分支和同一检查点派生的并行分支列在起草分支下，审阅者可沿属性图核对各自的父分支。恢复暂停的分支会开启一个会话，重复恢复沿用同一会话。对分支中的错误记录和最近一条摘要，可以先预览，确认后将经验保存为知识，回查来源上下文。', [node('goal','建立 Work','目标 · 责任 · 验收','flag'),node('task','关联 Task','步骤 · 结果 · 版本','list'),node('offer','提出交接','精确修订 · 待接收','send'),node('accept','接收者确认','以自身权限读取','user'),node('execute','继续工作','便笺 · 决策 · 证据','nodes'),node('receipt','结果与验收','回执 ≠ 自动业务批准','check')], [
           step('先定义，要完成什么。','Work 记录目标、当前责任和验收条件，Task 承载具体步骤。','稳定工作身份关联版本、任务和资源，摘要不能代替权威状态。','goal','WORK → owner & acceptance'),
           step('把已经做过的事，关联到工作。','保留复现、排除方法、测试和未决问题，接手者能够找到依据。','Task、Graph、便笺及来源快照保留捕获时间和精确修订。','task','TASK → evidence attached'),
           step('发出提议，还没有完成交接。','提议说明下一步、所需上下文与预期版本，等待接收确认。','Handoff 绑定当前 Work 修订、来源引用、接收者和交接策略。','offer','HANDOFF → offered'),
@@ -149,7 +149,7 @@
         ]),
       ],
       experiment: { title: '一条迟到的结果，可以写入吗？', copy: 'Worker 的执行权和目标版本必须仍然有效。', type: 'collaboration', toggles: ['Worker 租约仍有效', '目标版本与预期一致', '结果来源授权仍有效'] },
-      cards: [card('list','Task 与 Step','把工作拆成可追踪的步骤，每次尝试有稳定关联。','持久状态、attempt、租约、fencing 与幂等标识。'),card('nodes','Graph 与 Loop','表达并行、依赖、屏障和有界迭代。','运行绑定已发布计划，预算不会因重启或分叉归零。'),card('send','Work 与 Handoff','将目标、责任、上下文和回执一起交接。','提议、接受、开始、结果和业务验收分开记录。'),card('message','Channel 与 Workspace','让沟通、工作分支与上下文关联起来。','频道成员关系不扩大知识或数据库访问权。')],
+      cards: [card('list','Task 与 Step','把工作拆成可追踪的步骤，每次尝试有稳定关联。','持久状态、attempt、租约、fencing 与幂等标识。'),card('nodes','Graph 与 Loop','表达并行、依赖、屏障和有界迭代。','Task 和 Loop 按绑定的运行 ID 领取就绪节点，即使多次运行使用相同节点名。'),card('send','Work 与 Handoff','将目标、责任、上下文和回执一起交接。','提议、接受、开始、结果和业务验收分开记录。'),card('message','Channel 与 Workspace','让沟通、工作分支与上下文关联起来。','频道成员关系不扩大知识或数据库访问权。')],
     },
     governance: {
       headline: ['每一次行动，', '都有自己的边界。'], intro: '人、Agent 和资源各有身份与授权。通过统一弹窗查看并调整 Agent 业务权限，把当前负责人、可管理范围、变更版本和审计一起核对。', tags: ['双主体授权', '业务权限弹窗', '可追溯审计'], question: '同一个问题，为什么不同身份看到的不同？',
@@ -162,7 +162,7 @@
           step('看得见，不等于可以交给任何模型。','核对模型是否获准接收这类资料。','披露授权绑定 Profile 与来源；无法披露时按策略提供获准摘录。','disclose','DISCLOSURE → approved recipient'),
           step('本次允许，留下本次依据。','权限变化会影响后续读取和执行，历史事实仍保留。','历史快照和旧令牌不能恢复撤销的当前访问权。','allow','DECISION → auditable result'),
         ]),
-        scene('identity','身份与撤销','从外部 Agent 接入，到实例运行和权限撤销。',[node('register','受控注册','责任人 · 注册契约','file'),node('prove','证明身份','一次性秘密 / Ed25519','key'),node('activate','激活与就绪','状态分别检查','pulse'),node('credential','实例短期凭证','绑定实例与作用域','shield'),node('operation','执行前重新核验','原凭证 · 来源 · 租约','refresh'),node('revoke','撤销后拒绝继续','旧请求保留真实状态','lock')],[
+        scene('identity','身份与撤销','从外部 Agent 接入，到实例运行和权限撤销。在智能体注册表中翻页，可按当前权限核对注册记录、活跃会话和协作关系。',[node('register','受控注册','责任人 · 注册契约','file'),node('prove','证明身份','一次性秘密 / Ed25519','key'),node('activate','激活与就绪','状态分别检查','pulse'),node('credential','实例短期凭证','绑定实例与作用域','shield'),node('operation','执行前重新核验','原凭证 · 来源 · 租约','refresh'),node('revoke','撤销后拒绝继续','旧请求保留真实状态','lock')],[
           step('登记一个 Agent，先明确责任。','业务 Agent 关联有效 Human 主要责任人。','注册契约、角色与资源授权分开管理。','register','REGISTER → responsible Human'),
           step('声明身份，需要完成证明。','通过一次性秘密或 Ed25519 证明建立可信身份。','证明成功才进入相应接入状态；名称不能作为凭证。','prove','PROOF → identity verified'),
           step('激活后，还要核对运行条件。','模型、工具、知识和主机条件都需满足。','注册、激活、运行就绪不是同一状态。','activate','ACTIVATE → readiness checked'),

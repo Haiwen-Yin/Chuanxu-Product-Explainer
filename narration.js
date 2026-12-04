@@ -7,7 +7,7 @@ window.CXNarration = {
   "generated_at": "2026-12-02T12:48:45.148743+00:00",
   "gap_seconds": 0.3,
   "script_sha256": "ccdfbbeed20e19099063040de2981896ae14df47283bbaeba66608eee1bf2eff",
-  "content_file_sha256": "886d6146a0d55f3dde20434ca6ec03adbe0f320dc7d20f8ff96beb0cf27dedd4",
+  "content_file_sha256": "18a6df5e53e446048b28cf131fcb7074a6c44cdc1abff4641e6eac5bcc9d9852",
   "entries": {
     "index/introduction/0": {
       "text": "川序是以数据库为权威状态源的企业智能体基础设施。它连接身份、知识、任务、协作和执行证据，让团队能够核对谁在负责、依据是什么、工作到了哪一步。接下来，我们从一次工作的流转，了解川序如何运行。",
