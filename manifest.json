@@ -1,7 +1,7 @@
 {
   "schema": "chuanxu-versioned-product-demo/v1",
   "product_version": "5.0.6",
-  "generated_at": "2026-12-04T05:27:16.947157+00:00",
+  "generated_at": "2026-12-08T10:47:28.299545+00:00",
   "entry": "index.html",
   "pages": 7,
   "scenes": 24,
@@ -42,7 +42,7 @@
     "content.js": "18a6df5e53e446048b28cf131fcb7074a6c44cdc1abff4641e6eac5bcc9d9852",
     "narration.js": "fdc917eaf4f9c7707882e1cf3fd41ff0fbe63e42cb497e5267b8277faaf0890b",
     "narration-script.json": "ccdfbbeed20e19099063040de2981896ae14df47283bbaeba66608eee1bf2eff",
-    "README.md": "7697a82864e0cfe38eb5388e6201b3c39accdcb712124e038eca838960803251",
+    "README.md": "fa48a69d910553b2bddb2445087d6ab3d4c4fa6fa5faad7fc7738953ff5ec782",
     "assets/chuanxu-logo-zh.svg": "86c4bb21b8b146a68bb7ec2f0350b5d53c0ab446dd28412a970d15b059886a8c",
     "assets/chuanxu-mark.svg": "20740b21f737fa9ca677486fabdd5d5b7875cd5f5bd98e8295304cc4674a5318",
     "assets/narration/index-introduction-01.mp3": "de694f623dd7bbfba7ad0639119410e0be49c9a247233fb66f1871f568260282",
