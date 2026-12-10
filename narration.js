@@ -1,13 +1,13 @@
 /* Prerecorded voice clips; no speech service is called during playback. */
 window.CXNarration = {
   "schema": "chuanxu-prerecorded-narration/v1",
-  "product_version": "5.0.6",
+  "product_version": "5.0.7",
   "language": "zh-CN",
   "voice": "zh-CN-XiaoxiaoNeural",
-  "generated_at": "2026-12-02T12:48:45.148743+00:00",
+  "generated_at": "2026-12-10T05:33:16.615593+00:00",
   "gap_seconds": 0.3,
-  "script_sha256": "ccdfbbeed20e19099063040de2981896ae14df47283bbaeba66608eee1bf2eff",
-  "content_file_sha256": "18a6df5e53e446048b28cf131fcb7074a6c44cdc1abff4641e6eac5bcc9d9852",
+  "script_sha256": "5e7d2b8bca676b5c8197a34076c232e03159f46e011f1ce0fdfd6161b4c8cec3",
+  "content_file_sha256": "3bba1b17e5e80e899efbd167766cc28d82ae24e6cd19ca87b5e74dd75b5733c2",
   "entries": {
     "index/introduction/0": {
       "text": "川序是以数据库为权威状态源的企业智能体基础设施。它连接身份、知识、任务、协作和执行证据，让团队能够核对谁在负责、依据是什么、工作到了哪一步。接下来，我们从一次工作的流转，了解川序如何运行。",
@@ -444,11 +444,11 @@ window.CXNarration = {
       "content_sha256": "a4cb008cb07b865123ccae60262ebd8d7b1d53d131a5abf001651b5e4db8e5cf"
     },
     "collaboration/chapter-introduction/0": {
-      "text": "接下来是协作与执行。这一页介绍目标如何拆成任务，以及不同智能体如何交接责任、接续工作。我们会依次看责任交接、执行图与循环，以及共享上下文协作。",
+      "text": "接下来是协作与执行。这一页介绍责任交接、执行图与循环、共享上下文协作，以及如何按任务尝试核对执行证据并接续工作。",
       "src": "assets/narration/collaboration-chapter-introduction-01.mp3",
-      "duration": 16.848,
-      "sha256": "cba486b0e581b50ddca0cbc78774e39cf0027c852cdc12a8ffb4d9e2751c7c92",
-      "content_sha256": "2be188ef12eb492c202c9ff12d4e42205ffff9f69349ca4a60ce0b9aff7d3111"
+      "duration": 13.44,
+      "sha256": "340200fa7cfa8b3fe669603cc7f8c31f71d91ca74d46e84fab5b484f82ac672d",
+      "content_sha256": "c114cac915957a65fc8fd481b42658376905f155e57d0cbe90cbac16a3a14209"
     },
     "collaboration/handoff/0": {
       "text": "协作从明确工作开始。工作对象记录目标、责任和验收条件，具体任务承载执行步骤。",
@@ -575,6 +575,48 @@ window.CXNarration = {
       "duration": 11.376,
       "sha256": "4dd08e6c9141af0a2fbcf03138b3a2889a1385dd7d6e42ae56caf54f58a61853",
       "content_sha256": "98b1717a664f64833f7f6764839a3fa90dbdf77f09b402a6c2d30e01ff9dab68"
+    },
+    "collaboration/attempt-evidence/0": {
+      "text": "从任务详情打开一次执行尝试。按阶段核对检索、上下文组装、输入回执、模型请求、结果和恢复。没有记录的阶段保持未观测。",
+      "src": "assets/narration/collaboration-attempt-evidence-01.mp3",
+      "duration": 14.112,
+      "sha256": "2ebca0537ac5501b8ea9565d3a32a51c2a52f3e9d397a3638621bccf01ec4640",
+      "content_sha256": "dbc4bc1179ff635ee1195e3cb4d02cea74123989ec0b0bc9ce8d9e0ee8500b1f"
+    },
+    "collaboration/attempt-evidence/1": {
+      "text": "打开实际引用的来源段落。按原始修订、行范围和摘要回读正文，每次重新核对权限。固定的代码仓库快照可以跳到当时的提交。",
+      "src": "assets/narration/collaboration-attempt-evidence-02.mp3",
+      "duration": 13.968,
+      "sha256": "b297c309191ab5fb2b41ea84d6d8fefcbe5274be10eae7929837de8a981d3788",
+      "content_sha256": "4bcc8578342cfb43859afa8532d3895cb00ace4d20e96964cfadd331c83ba585"
+    },
+    "collaboration/attempt-evidence/2": {
+      "text": "由同一个智能体的新实例接续原工作。先预检，再回读检查点，然后确认接收。旧尝试还有未核清的发送时，先核对实际结果。",
+      "src": "assets/narration/collaboration-attempt-evidence-03.mp3",
+      "duration": 13.512,
+      "sha256": "3866a70f9608b93bd827a55a84644001aa4fc6346d25b6e3f3cfe123dd81b462",
+      "content_sha256": "6dd1aec07b2ca4ff5499f6f71a3b813e20bf30bf8792b6e264bd5635ecadab85"
+    },
+    "collaboration/attempt-evidence/3": {
+      "text": "符合条件的连续回合可以复用上下文准备。同一工作、精确来源和模型约束需要匹配。动态检索仍查询当前数据，每次模型发送保留独立回执。",
+      "src": "assets/narration/collaboration-attempt-evidence-04.mp3",
+      "duration": 15.744,
+      "sha256": "d3c50181b7d4dff75a48a61c4ade6062b5c0640d1a4c1e59aac34c583cb43877",
+      "content_sha256": "cc692b6e8432f6acbbd7515514df268108e63074fa9acc260478a05fd568ed9d"
+    },
+    "collaboration/attempt-evidence/4": {
+      "text": "每次模型发送都能单独核对实际输入和供应商返回的用量。缺失的用量保持未知，准备复用与供应商缓存命中分别记录。",
+      "src": "assets/narration/collaboration-attempt-evidence-05.mp3",
+      "duration": 12.408,
+      "sha256": "7d39e71b3ad7e1e9cd905e916c0370b76e4e1e2778361c029e8042aa292fb53c",
+      "content_sha256": "f50ae2992d1180ef567ecb8aea81d000a42a412120926a951f8cd0ca7c23b2c2"
+    },
+    "collaboration/attempt-evidence/5": {
+      "text": "在缺陷任务里核对复现、规格、修复提交和各目标复测。独立审阅人检查当前的通过记录和受测包摘要，原失败证据仍可追查。",
+      "src": "assets/narration/collaboration-attempt-evidence-06.mp3",
+      "duration": 13.896,
+      "sha256": "2764418b8dd476419bfc642f319cc4b2f84c8d254a3f20fcd59464000b586976",
+      "content_sha256": "be7efc3e71493aa4b72d88b735cd156a61429ffe6f25f403385db4a2742738f3"
     },
     "governance/chapter-introduction/0": {
       "text": "接下来是身份与治理。先看双主体授权、外部智能体身份、权限弹窗和审计，再看注册之后如何持续受管工作。知识、记忆、工作事实和组织规则贯穿任务，规约义务与平台实际强制范围分别说明。",
@@ -1109,5 +1151,5 @@ window.CXNarration = {
       "content_sha256": "c60e248dccc507e03f737d230528ad8e3a40b44c18531495f6be84ba3caee689"
     }
   },
-  "audio_seconds": 1954.368
+  "audio_seconds": 2034.6
 };
