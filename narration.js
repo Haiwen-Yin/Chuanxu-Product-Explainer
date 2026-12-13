@@ -1,13 +1,13 @@
 /* Prerecorded voice clips; no speech service is called during playback. */
 window.CXNarration = {
   "schema": "chuanxu-prerecorded-narration/v1",
-  "product_version": "5.0.7",
+  "product_version": "5.0.8",
   "language": "zh-CN",
   "voice": "zh-CN-XiaoxiaoNeural",
-  "generated_at": "2026-12-10T05:33:16.615593+00:00",
+  "generated_at": "2026-12-12T17:04:05.456129+00:00",
   "gap_seconds": 0.3,
-  "script_sha256": "5e7d2b8bca676b5c8197a34076c232e03159f46e011f1ce0fdfd6161b4c8cec3",
-  "content_file_sha256": "3bba1b17e5e80e899efbd167766cc28d82ae24e6cd19ca87b5e74dd75b5733c2",
+  "script_sha256": "0a205704e7d114047937c43ed2ae063b47f59b61689f43bf2d71f8c47f69764d",
+  "content_file_sha256": "95a248f3532d22d011b5f43237a1e2bf12296b27bd0af5e8901d685b116f5871",
   "entries": {
     "index/introduction/0": {
       "text": "川序是以数据库为权威状态源的企业智能体基础设施。它连接身份、知识、任务、协作和执行证据，让团队能够核对谁在负责、依据是什么、工作到了哪一步。接下来，我们从一次工作的流转，了解川序如何运行。",
@@ -444,11 +444,11 @@ window.CXNarration = {
       "content_sha256": "a4cb008cb07b865123ccae60262ebd8d7b1d53d131a5abf001651b5e4db8e5cf"
     },
     "collaboration/chapter-introduction/0": {
-      "text": "接下来是协作与执行。这一页介绍责任交接、执行图与循环、共享上下文协作，以及如何按任务尝试核对执行证据并接续工作。",
+      "text": "接下来是协作与执行。从频道追查初始指令，看接收方如何用自己的身份接续任务，再沿任务尝试逐页核对恢复记录。",
       "src": "assets/narration/collaboration-chapter-introduction-01.mp3",
-      "duration": 13.44,
-      "sha256": "340200fa7cfa8b3fe669603cc7f8c31f71d91ca74d46e84fab5b484f82ac672d",
-      "content_sha256": "c114cac915957a65fc8fd481b42658376905f155e57d0cbe90cbac16a3a14209"
+      "duration": 12.12,
+      "sha256": "a34a997b44e74d413c699e07460e1e19a12fb470b62f4b9fcd72f53f8625c77e",
+      "content_sha256": "31ce55aa0a6c0a1ecfca5b8831419042917ed004807e48f654705738f97c2bcf"
     },
     "collaboration/handoff/0": {
       "text": "协作从明确工作开始。工作对象记录目标、责任和验收条件，具体任务承载执行步骤。",
@@ -563,11 +563,11 @@ window.CXNarration = {
       "content_sha256": "85c9d962611f86718975e0ea93acc4acf44b77533a6e0daab70f2f0fdc0c46ef"
     },
     "collaboration/db4a2a/4": {
-      "text": "分支合并先按共同分叉点预览，再逐条采纳或省略源上下文并填写理由。输入变化时，陈旧预览会被拒绝。",
+      "text": "接收方用自己的身份，从获准读取的检查点创建分支。回执丢失时，重试可以找回原分支，预算只计一次。撤权后无法重放。合并前仍要预览并逐条决定。",
       "src": "assets/narration/collaboration-db4a2a-05.mp3",
-      "duration": 11.664,
-      "sha256": "c48f6f2e82777e2f74f717712fd7291b647914246a366afbd95938dc0a425d3b",
-      "content_sha256": "2f88e5767a63985d74ebb9ae7984242032b718fbaed12cce28f72c9d4a1740bc"
+      "duration": 16.848,
+      "sha256": "c9ffd0b7754bae672a837a3fce191cc557a5ad62f3ed6e53cc33c7aa63b160a2",
+      "content_sha256": "d888f4c5dafc5717a0229a3d356502cf5bc766686c86dcf8bf60007d4a17c2e9"
     },
     "collaboration/db4a2a/5": {
       "text": "提交将结果检查点和合并证据写在一起，重复提交复用原结果。没有已登记外部回执时，业务结果仍是未观测。",
@@ -577,11 +577,11 @@ window.CXNarration = {
       "content_sha256": "98b1717a664f64833f7f6764839a3fa90dbdf77f09b402a6c2d30e01ff9dab68"
     },
     "collaboration/attempt-evidence/0": {
-      "text": "从任务详情打开一次执行尝试。按阶段核对检索、上下文组装、输入回执、模型请求、结果和恢复。没有记录的阶段保持未观测。",
+      "text": "从任务详情打开一次执行尝试。恢复记录可以独立翻页，方便核对早期阻断和处理结果。每条记录都按当前权限展示。",
       "src": "assets/narration/collaboration-attempt-evidence-01.mp3",
-      "duration": 14.112,
-      "sha256": "2ebca0537ac5501b8ea9565d3a32a51c2a52f3e9d397a3638621bccf01ec4640",
-      "content_sha256": "dbc4bc1179ff635ee1195e3cb4d02cea74123989ec0b0bc9ce8d9e0ee8500b1f"
+      "duration": 13.032,
+      "sha256": "cd248787ff037f12bfa250396a5a443e6a0f9dae3ddad651b81e74557b204588",
+      "content_sha256": "3c351f6dcd3229611a3c3bc6e1e1b5f8e26a97561b8ebaad73b1a78aa78388b3"
     },
     "collaboration/attempt-evidence/1": {
       "text": "打开实际引用的来源段落。按原始修订、行范围和摘要回读正文，每次重新核对权限。固定的代码仓库快照可以跳到当时的提交。",
@@ -1151,5 +1151,5 @@ window.CXNarration = {
       "content_sha256": "c60e248dccc507e03f737d230528ad8e3a40b44c18531495f6be84ba3caee689"
     }
   },
-  "audio_seconds": 2034.6
+  "audio_seconds": 2037.384
 };
