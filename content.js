@@ -1,4 +1,4 @@
-/* Product explanations based on the Chuanxu v5.0.8 implementation and product guides. */
+/* Product explanations based on the Chuanxu v5.1.0 implementation and product guides. */
 (() => {
   const node = (id, title, sub, icon = 'box') => ({ id, title, sub, icon });
   const step = (title, business, technical, active, event) => ({ title, business, technical, active: active.split(' '), event });
@@ -16,7 +16,7 @@
   const pages = {
     knowledge: {
       headline: ['让知识有来源，', '让回答有依据。'],
-      intro: '从授权检索、回答表达和独立私有记忆，到资产来源、官方事件与复盘草稿，把来源、版本、时间和访问范围贯穿起来。Agent 无须加入频道即可保存自己的记忆，知识入库另走审核链路。',
+      intro: '从按问题选择复合检索、解释实际证据，到回答表达和独立私有记忆，把来源、版本、时间和访问范围贯穿起来。Agent 无须加入频道即可保存自己的记忆，知识入库另走审核链路。',
       tags: ['授权检索与记忆', '官方事件与复盘', '上下文依据'],
       question: '一份资料，如何成为可靠的工作依据？',
       scenes: [
@@ -193,7 +193,7 @@
       cards: [card('user','Human 与 Agent','分别确认身份、责任、会话和运行状态。','组织、角色、实例及凭证共同参与授权。'),card('shield','安全域与资源','让业务协作有边界，避免对话关系扩大数据权限。','双主体交集、资源范围、来源修订和披露检查。'),card('lock','运行隔离','在具备所需主机条件时执行，缺少证据则拒绝。','独立身份、namespace、cgroup v2、seccomp 等按契约核验。'),card('file','企业治理','面向审批、审计管理、LDAP、保留与合规职责。','按企业版交付范围启用；社区版仍保留公共路径必要审计。')],
     },
     runtime: {
-      headline: ['让每一次模型调用，', '成为可管理的过程。'], intro: '从请求生命周期、未知结果恢复到最终传输检查，用明确的 Profile、能力证据和容量协调组织请求，分别核对输入、输出与实际状态。', tags: ['Profile 与路由', '最终传输检查', '用量与恢复'], question: '当模型很忙，或结果没有回来，应该怎么做？',
+      headline: ['让每一次模型调用，', '成为可管理的过程。'], intro: '从请求生命周期、未知结果恢复到最终传输检查，再到权限控制下的管理大屏下钻，用明确的 Profile、能力证据和容量协调组织请求，分别核对输入、输出与实际状态。', tags: ['Profile 与路由', '授权大屏', '用量与恢复'], question: '当模型很忙，或结果没有回来，应该怎么做？',
       scenes: [
         scene('request','请求生命周期','从配置模型到记录结果，分清每个阶段。',[node('profile','选择 Profile','配置 · 修订 · 能力证据','spark'),node('budget','核验输入预算','系统 · 工具 · 证据 · 输出','layers'),node('capacity','等待共享容量','同一权威协调器','clock'),node('dispatch','正式派发','原授权 · 当前租约','send'),node('response','接收并校验','拒答 · 截断 · Schema','check'),node('usage','记录观测与用量','排队 · 首内容 · 总时长','pulse')],[
           step('从经过核验的配置开始。','选择明确修订的 Profile，按实际探测证据使用流式、结构化或工具能力。','模型名或 /v1 地址不能证明能力；TEXT_JSON 与精确 schema 的 NATIVE_STRICT 分别管理。','profile','PROFILE → verified capability'),
@@ -284,6 +284,7 @@
       active: [], event: 'WELCOME TO CHUANXU' }],
   };
   pages.governance.intro = '从身份与授权，到持续受管工作、业务权限和撤销，明确外部 Agent 接入后的责任。规约要求使用平台能力，服务端校验实际收到的请求。';
+  pages.collaboration.intro += ' 新会话可按需选专家，权限保持不变。';
   pages.governance.scenes.push(scene('managed-work','注册后的受管工作','注册是起点，知识、记忆、事实与组织管理贯穿每次任务。',[
     node('adopt','纳入可信配置','责任人 · 安全域 · 规则','shield'),node('read','动作前读依据','授权知识 · 自身记忆','book'),
     node('record','检查点记事实','决策 · 验证 · 缺口','file'),node('remember','保存必要记忆','独立私有 · 幂等回读','layers'),
@@ -312,11 +313,56 @@
     step('每次模型发送都有自己的回执。','对照本次实际输入与供应商返回的用量。','未返回的 Token 保持未知。准备复用与供应商缓存命中分别记录。','receipt','MODEL → observed usage'),
     step('用复测证据审核缺陷结案。','在同一任务定位复现、规格和修复提交。','审阅人核对当前通过记录及受测包摘要。失败记录仍可追查。','review','REVIEW → tested package evidence'),
   ]));
+  pages.knowledge.scenes.push(scene('retrieval-explanations','复合检索与证据说明','按问题选择检索信号，并解释哪些证据实际参与了回答。',[
+    node('question','识别问题类型','事实 · 关系 · 多条件','message'),
+    node('scope','核对双方权限','Human ∩ Agent','shield'),
+    node('route','选择复合信号','关键词 · 全文 · 向量 · 混合','search'),
+    node('evidence','说明实际命中','来源 · 版本 · 时间','layers'),
+    node('graph','按需呈现关系','仅当 Graph 参与时','nodes'),
+    node('review','解释结果边界','冲突 · 降级 · 缺口','check'),
+  ],[
+    step('先看问题要找什么。','直接事实、关键词和关系问题需要不同的证据线索。','检索策略根据当前查询选择，不把某种信号标记为所有问题的必经步骤。','question','QUESTION → intent observed'),
+    step('然后确认谁可以读取来源。','只有发起人和当前 Agent 都能读取的材料，才进入共同候选。','权限在候选裁剪前生效；检索相关度不能覆盖任何一方的拒绝。','scope','AUTHORITY → intersection checked'),
+    step('为问题组合合适的检索方式。','关键词、全文、向量和混合检索根据问题与底座能力参与。','确定性排序在数据库内完成，不增加生成模型排序调用；查询向量仍可能需要 Embedding。','route','RETRIEVAL → selected signals'),
+    step('只展示真正贡献结果的信号。','来源、知识版本和时间跟随命中证据展示。','未参与的检索方式不会显示为已使用；失败的后端按实际降级状态说明。','evidence','EVIDENCE → actual contributors'),
+    step('关系路径需要确实影响检索。','当 Graph 关系帮助找到候选时，再展示相关路径和可读端点。','图路径投影不授予读取权；端点权限仍由当前用户和 Agent 分别核验。','graph','GRAPH → used path only'),
+    step('最后说明结果是否充分。','冲突、空结果、权限拒绝和证据不足分别呈现，帮助决定下一步。','来源引用重新读取时再次校验权限；检索命中本身不代表模型结论正确。','review','BOUNDARY → state explained'),
+  ]));
+  pages.collaboration.scenes.push(scene('office-templates','企业办公 Agent 模板','从编写模板到新会话选择专家，保留版本和授权边界。',[
+    node('catalog','浏览任务类别','会议 · 邮件 · 人力','book'),
+    node('version','编写专家指引','输入 · 导入文本','layers'),
+    node('request','新会话选专家','默认不选 · 按需选择','send'),
+    node('review','独立审批','权限 · 风险 · 范围','shield'),
+    node('bind','绑定精确版本','会话 · 模板修订','key'),
+    node('lifecycle','维护生命周期','更新 · 停用 · 回滚','refresh'),
+  ],[
+    step('从工作目标开始选模板。','按会议、邮件、制度、人力、合同或跨部门任务浏览适用方案。','目录用于发现和比较，不执行用户工作或外部系统动作。','catalog','TEMPLATE → task category'),
+    step('写清专家的工作方式。','在 Dashboard 直接填写指引，也可下载范例，修改后导入纯文本。','发布前检查任务范围、回答结构和缺少信息时的处理方式。','version','GUIDANCE → publish version'),
+    step('新会话默认不选择专家。','在 Portal 选择写作、数据分析、办公或企业专家，也可以直接提问。','专家只引导本次会话的回答方式，无需申请或创建 Agent。','request','CHAT → optional expert'),
+    step('授权者独立评估风险。','负责人核对是否适合批准，并单独决定数据访问和外部动作权限。','模板、Agent、知识和工具权限分别审批，不把模板类别映射成权限授予。','review','APPROVAL → separate authority'),
+    step('历史会话保留模板版本。','再次打开会话时恢复专家选择，发送前重新核验可用性。','运行身份、角色、数据域和工具仍沿各自的现有授权边界校验。','bind','AGENT → exact template version'),
+    step('生命周期变化也保留历史。','管理者可以发布新版本、停用模板或回滚指针。','停用后无法继续使用该专家，可另开普通会话。','lifecycle','LIFECYCLE → history retained'),
+  ]));
+  pages.runtime.scenes.push(scene('wallboard-drilldown','管理大屏授权下钻','从运营指标进入明细前，再检查当前主体和数据权限。',[
+    node('overview','查看运行概览','Agent · 任务 · 模型','pulse'),
+    node('filter','限定时间与范围','已发布定义','search'),
+    node('gate','核对双重权限','大屏 + 数据读取','shield'),
+    node('detail','打开授权明细','Agent · Task · 用量','layers'),
+    node('page','继续逐页读取','游标绑定 · 当前授权','refresh'),
+    node('revoke','撤权后重新拒绝','清除旧结果','lock'),
+  ],[
+    step('先从汇总指标了解运行状况。','查看 Agent、任务、知识、模型和权限风险等运营信号。','统计范围和更新时间明确展示，汇总视图不展开超出当前权限的实体。','overview','WALLBOARD → current summary'),
+    step('选择经过发布的时间与范围。','使用界面提供的筛选条件缩小需要检查的指标。','服务端将查询约束在已发布定义和对应时间窗内。','filter','FILTER → published scope'),
+    step('进入明细前同时检查权限。','操作者必须有大屏查看权和相应对象的读取权。','两个权限分别验证；任一拒绝都阻止明细下钻。','gate','AUTHORITY → paired checks'),
+    step('只读取被授权的对象类型。','可以分别查看 Agent、Task 或模型用量明细。','接口按明细类型执行对象读取授权，不从汇总数字推定成员资格。','detail','DETAIL → row access enforced'),
+    step('翻页仍绑定原来的筛选范围。','按游标继续查看同一范围内的后续记录。','游标与发布定义和筛选绑定，每页重新核验权限，避免修改参数扩大查询。','page','PAGE → cursor and scope bound'),
+    step('访问撤销后，旧结果也不可沿用。','关闭明细并重新打开，当前权限决定是否仍可读取。','撤权后拒绝刷新和后续翻页，并清除浏览器中已过期的明细状态。','revoke','REVOCATION → stale data cleared'),
+  ]));
   const chapterIntroductions = Object.fromEntries(chapters.slice(1).map(chapter => [chapter.id, {
     id: 'chapter-introduction', name: '本页导览',
     steps: [{ title: chapter.name, business: pages[chapter.id].intro,
       technical: `依次介绍：${pages[chapter.id].scenes.map(scene => scene.name).join('、')}。`,
       active: [], event: 'CHAPTER INTRODUCTION' }],
   }]));
-  window.CX = { chapters, pages, overview, introduction, chapterIntroductions, version: '5.0.8' };
+  window.CX = { chapters, pages, overview, introduction, chapterIntroductions, version: '5.1.0' };
 })();

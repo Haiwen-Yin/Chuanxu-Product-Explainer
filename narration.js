@@ -1,13 +1,13 @@
 /* Prerecorded voice clips; no speech service is called during playback. */
 window.CXNarration = {
   "schema": "chuanxu-prerecorded-narration/v1",
-  "product_version": "5.0.8",
+  "product_version": "5.1.0",
   "language": "zh-CN",
   "voice": "zh-CN-XiaoxiaoNeural",
-  "generated_at": "2026-12-12T17:04:05.456129+00:00",
+  "generated_at": "2026-12-15T04:45:00.684943+00:00",
   "gap_seconds": 0.3,
-  "script_sha256": "0a205704e7d114047937c43ed2ae063b47f59b61689f43bf2d71f8c47f69764d",
-  "content_file_sha256": "95a248f3532d22d011b5f43237a1e2bf12296b27bd0af5e8901d685b116f5871",
+  "script_sha256": "c96b0e18e6bb5c472731466ed58b32e9f9c20d1fb08098b9a653203018e11bec",
+  "content_file_sha256": "0a085af804bd48cb6a3c90153aef9b74b914245c72a5ab06d4bc45d5d73cd8f1",
   "entries": {
     "index/introduction/0": {
       "text": "川序是以数据库为权威状态源的企业智能体基础设施。它连接身份、知识、任务、协作和执行证据，让团队能够核对谁在负责、依据是什么、工作到了哪一步。接下来，我们从一次工作的流转，了解川序如何运行。",
@@ -59,11 +59,11 @@ window.CXNarration = {
       "content_sha256": "6ef2d24e6a2f51908c561c48e392801569876796371138b90b32be41cb411718"
     },
     "knowledge/chapter-introduction/0": {
-      "text": "接下来是知识与记忆。先看授权检索、回答表达与资产入口，再看知识入库、时态记忆和无需频道的 Agent 私有记忆，最后了解官方事件与复盘草稿。记忆和知识分别管理，来源、版本与权限始终保留。",
+      "text": "接下来是知识与记忆。先看按问题选择的复合检索和实际证据说明，再看回答表达、资产入口、知识入库和无需频道的 Agent 私有记忆。记忆和知识分别管理，来源、版本与权限始终保留。",
       "src": "assets/narration/knowledge-chapter-introduction-01.mp3",
-      "duration": 21.552,
-      "sha256": "831b021128bc4d061dedd168b2830860df20a4aef04ad85c2ec44cd8aa72c60c",
-      "content_sha256": "3cd8803e3758d00cca37682424398b7cf97f691438398e2e410a544931fc1095"
+      "duration": 19.704,
+      "sha256": "543ce10ac14d221b84ea6f97a510bbbcca3ef7b6c32d976d7e7cee2f11dd68bd",
+      "content_sha256": "d2154067ce0fac5b71bb182d30719056af0b1de69e6445ef143dec55070245b0"
     },
     "knowledge/retrieval/0": {
       "text": "先看知识检索。面对部署问题，先明确产品、版本和适用时间，避免用旧说明回答新问题。",
@@ -104,21 +104,21 @@ window.CXNarration = {
       "text": "回答要区分知识依据与推断，并能回到原文。即使是旧答案里的引用，打开时也要重新检查权限。",
       "src": "assets/narration/knowledge-retrieval-06.mp3",
       "duration": 10.056,
-      "sha256": "225860e98774b78691380bd990344233da9dcced54b58768a0dbe57c30c67257",
+      "sha256": "f34d2a5f4f37553c1301c93c67449f7ba1d97b3e37417fc9b4cabedc6d748459",
       "content_sha256": "8424594139443a42c8549af02d4858743adcf72225c9fa2327173ef33378afe2"
     },
     "knowledge/answer-expression/0": {
       "text": "先明确这次用了哪些依据。川序把表达约束绑定到最终保留的授权引用窗口，沿用已有回答计划，不增加生成排序调用，也不建立另一份权威知识。",
       "src": "assets/narration/knowledge-answer-expression-01.mp3",
       "duration": 14.664,
-      "sha256": "22fcad8084b82bee3cafd41eaa736ff29fdc6f6d772f2f3b8323e71713a1d280",
+      "sha256": "d2f674d4ccaa4d6e08c6ed75dafcda4b52e18ea57aa2e9295a6387ca66fc13e5",
       "content_sha256": "cddfdb5230a2846a4833d33dd5527241e99eb05ea46064dadd017219b045b5b2"
     },
     "knowledge/answer-expression/1": {
       "text": "原文、计算和建议，要分别说清。来源陈述、本地整理、条件推断和待确认建议有不同含义。提示约束不能保证模型理解正确，建议也不会因此变成批准或已执行动作。",
       "src": "assets/narration/knowledge-answer-expression-02.mp3",
       "duration": 18.12,
-      "sha256": "ce77f9244369c7e6109f79bfed54ddec67561c3c33a395f1995b3f95a373b29e",
+      "sha256": "17ee0f42892d2b3b0f2deb6f1247c146abd7294167bf43fde3862877411292dc",
       "content_sha256": "f14134931911205fb7d414c5499a4ffaf8242ea13d88c3b0eda2a30748530ba8"
     },
     "knowledge/answer-expression/2": {
@@ -139,7 +139,7 @@ window.CXNarration = {
       "text": "先接收完整回答，再作有限检查。发现部分明确的无依据数字自信度声明时，暂缓展示这次回答。带表达约束的频道回答在终态检查后发布，不自动重采掩盖失败。",
       "src": "assets/narration/knowledge-answer-expression-05.mp3",
       "duration": 17.256,
-      "sha256": "9b86569ae44621eff7c835f08286847ecd18c345f78ec378e2fe8d188f213ea3",
+      "sha256": "48ed38d1444a510d3803844f4e59ba79a7166da9857e0f2768e62f7d145d4b0e",
       "content_sha256": "593f4bd98e6e8b88ad14c1be72836b439cbdfe143d363a91cff9e1d08e0af653"
     },
     "knowledge/answer-expression/5": {
@@ -443,12 +443,54 @@ window.CXNarration = {
       "sha256": "d9f7ba55be58d2826ef7e23349bd94b5247e2e3219e69f4833e24cc20c55a95b",
       "content_sha256": "a4cb008cb07b865123ccae60262ebd8d7b1d53d131a5abf001651b5e4db8e5cf"
     },
+    "knowledge/retrieval-explanations/0": {
+      "text": "先识别问题需要直接事实、关键词、关系还是多条件证据。",
+      "src": "assets/narration/knowledge-retrieval-explanations-01.mp3",
+      "duration": 6.576,
+      "sha256": "df8e042cc2eed0ab711ef5c82756dbfaed853c93014407f9ef5e4397dc8a514f",
+      "content_sha256": "328639b16b1317441029ef7541a6f8fcbf8118f6eee8553815e03614439b1558"
+    },
+    "knowledge/retrieval-explanations/1": {
+      "text": "只有发起人和当前智能体都能读取的来源，才进入共同候选。",
+      "src": "assets/narration/knowledge-retrieval-explanations-02.mp3",
+      "duration": 6.24,
+      "sha256": "75d040533bbe8296f574a19fb1a3a7e16a045ce1c86f63715aff8d59a83a5fd0",
+      "content_sha256": "c856df0d30e006c2c28a090736fd7dabcb5cc9b8f158dff22f2210e83de5162d"
+    },
+    "knowledge/retrieval-explanations/2": {
+      "text": "关键词、全文、向量和混合检索根据问题与底座能力组合，排序不增加生成模型调用。",
+      "src": "assets/narration/knowledge-retrieval-explanations-03.mp3",
+      "duration": 9.384,
+      "sha256": "63ea08bf582d3a9fbde9b3bba99e5828d672c1f9e519529b68101be3ef42938a",
+      "content_sha256": "36be12b8944276049022feebbde8a84294c588279ef871f16d595b426e353464"
+    },
+    "knowledge/retrieval-explanations/3": {
+      "text": "页面说明实际贡献结果的信号，并展示来源、知识版本和时间。",
+      "src": "assets/narration/knowledge-retrieval-explanations-04.mp3",
+      "duration": 6.696,
+      "sha256": "79cc6de4fa64b302ea80643a78127704307312c639f31901029f916e331d2b3d",
+      "content_sha256": "99a34077a3b46ecaf9e96feadb2605087ec115ac958948a14507c9fd89274672"
+    },
+    "knowledge/retrieval-explanations/4": {
+      "text": "只有 Graph 关系确实帮助检索时才显示路径，关系图不会授予端点读取权限。",
+      "src": "assets/narration/knowledge-retrieval-explanations-05.mp3",
+      "duration": 7.944,
+      "sha256": "be9d1f884d2a1678afd99c5b864561ccac238086103e2fef73530180ddcb3baa",
+      "content_sha256": "0147fb385741535fe275e178089d1b9ba72e704a648e7c645a8734ccbba02fad"
+    },
+    "knowledge/retrieval-explanations/5": {
+      "text": "空结果、冲突、降级和证据不足分别说明，点击引用时仍重新核验权限。",
+      "src": "assets/narration/knowledge-retrieval-explanations-06.mp3",
+      "duration": 8.232,
+      "sha256": "8928dd1be2bb33228a98efceaa69ed19669074e619ea18fb7184ef04267bab2e",
+      "content_sha256": "07ff5a083ee92efdee40b35fd24a1633c08f615399e46df394ba036bfb03e2ba"
+    },
     "collaboration/chapter-introduction/0": {
-      "text": "接下来是协作与执行。从频道追查初始指令，看接收方如何用自己的身份接续任务，再沿任务尝试逐页核对恢复记录。",
+      "text": "接下来是协作与执行。从频道追查初始指令，看接收方如何用自己的身份接续任务，了解如何编写模板并在新会话中选择专家，再沿任务尝试核对恢复记录。",
       "src": "assets/narration/collaboration-chapter-introduction-01.mp3",
-      "duration": 12.12,
-      "sha256": "a34a997b44e74d413c699e07460e1e19a12fb470b62f4b9fcd72f53f8625c77e",
-      "content_sha256": "31ce55aa0a6c0a1ecfca5b8831419042917ed004807e48f654705738f97c2bcf"
+      "duration": 16.032,
+      "sha256": "ac69dc807f5ccab43eeda5f1946b9456a3e3339612a2ec47ccd1b4521dee6e5f",
+      "content_sha256": "82d62074310877a4b62d73a2411d5bb47c7017280f507d0dcf99ce3af2587f79"
     },
     "collaboration/handoff/0": {
       "text": "协作从明确工作开始。工作对象记录目标、责任和验收条件，具体任务承载执行步骤。",
@@ -617,6 +659,48 @@ window.CXNarration = {
       "duration": 13.896,
       "sha256": "2764418b8dd476419bfc642f319cc4b2f84c8d254a3f20fcd59464000b586976",
       "content_sha256": "be7efc3e71493aa4b72d88b735cd156a61429ffe6f25f403385db4a2742738f3"
+    },
+    "collaboration/office-templates/0": {
+      "text": "从会议、邮件、制度、人力、合同或跨部门任务等类别，找到适用模板。",
+      "src": "assets/narration/collaboration-office-templates-01.mp3",
+      "duration": 7.776,
+      "sha256": "e7c7988df41a15985ea33728ebe2fad5c9d7f06674655fb052aeb5c3be07bdd6",
+      "content_sha256": "9bd444f559fbf98fed9a55231835ac4c45f44102820f1c4cd2499ce37a5eed66"
+    },
+    "collaboration/office-templates/1": {
+      "text": "在管理后台直接编写专家指引，也可以下载范例，修改后以纯文本导入，检查内容再发布。",
+      "src": "assets/narration/collaboration-office-templates-02.mp3",
+      "duration": 9.456,
+      "sha256": "f8f19d1a80823bdc7d6c77898fd51c0d45023da06dd7d0d34f411fd405fb5ea1",
+      "content_sha256": "cb62aca643cc6d3341294f4e4bbb80256efb3d8a2f3a789dbb152b69ae2530a3"
+    },
+    "collaboration/office-templates/2": {
+      "text": "新会话默认不选择专家。也可以选写作、数据分析、办公或企业专家，无需申请新的智能体。",
+      "src": "assets/narration/collaboration-office-templates-03.mp3",
+      "duration": 10.008,
+      "sha256": "2c430342eef109947889cf0ec75dee44e64abb4823641ffe09438a45a8ced0e2",
+      "content_sha256": "9ff5763c99c4d181ee9c6fc29025ae5ae30ec5dc3f0332e80939fd5fbd73efd4"
+    },
+    "collaboration/office-templates/3": {
+      "text": "授权者另行决定知识、工具和外部动作权限，模板选择不会自动放权。",
+      "src": "assets/narration/collaboration-office-templates-04.mp3",
+      "duration": 7.992,
+      "sha256": "fdfb317eb0c4ff50a8dd2e40165e8cb31ad063d1be95563ae2608157298c0b7a",
+      "content_sha256": "c5e86c3b00cc3099dae9b930d781e473218e9aba727bd49dc47ef863de8edd6a"
+    },
+    "collaboration/office-templates/4": {
+      "text": "历史会话保留企业专家的模板版本。每次发送前，平台重新检查可用性。",
+      "src": "assets/narration/collaboration-office-templates-05.mp3",
+      "duration": 7.992,
+      "sha256": "e846ee94e1e1d0efe01cb13ad98900ca89fa7bc91ddd151ab6c89f4080515714",
+      "content_sha256": "c795198a16f0c908007f78e05e2f768dfc589a17e8d7a0bb0f52bce7f9ceb891"
+    },
+    "collaboration/office-templates/5": {
+      "text": "发布、停用和回滚都保留历史版本。停用后，可以另开普通会话继续提问。",
+      "src": "assets/narration/collaboration-office-templates-06.mp3",
+      "duration": 8.304,
+      "sha256": "459ef9d3cc3d2c82939fcf0781eb04dd2228b2bd51a4865f47911d9249fcc952",
+      "content_sha256": "19287adf4e8ad93809e77e9df10bf12e7410d36c6d1c669ec4a6406f15db452d"
     },
     "governance/chapter-introduction/0": {
       "text": "接下来是身份与治理。先看双主体授权、外部智能体身份、权限弹窗和审计，再看注册之后如何持续受管工作。知识、记忆、工作事实和组织规则贯穿任务，规约义务与平台实际强制范围分别说明。",
@@ -836,11 +920,11 @@ window.CXNarration = {
       "content_sha256": "006d53cd6c32de35ef1258a056858bdc8bdda9629047a5be4035e073b07d51bf"
     },
     "runtime/chapter-introduction/0": {
-      "text": "接下来是模型与运行。我们会依次看请求的完整生命周期、未知结果与恢复，以及本版的最终传输检查。重点是核对真正发送的输入、实际返回的输出，并看清检查覆盖的边界。",
+      "text": "接下来是模型与运行。我们会依次看请求的完整生命周期、未知结果与恢复、最终传输检查，以及管理大屏如何在当前授权下逐项下钻。重点是核对实际输入、输出和访问边界。",
       "src": "assets/narration/runtime-chapter-introduction-01.mp3",
-      "duration": 18.336,
-      "sha256": "8b27a19d35ce875f9cce0f871c220641a267c294e9986af3b02698524e83f34f",
-      "content_sha256": "4fadd6081df3df3d595171dd3f9ead5fe36bab29ed810ed5ab14040b5230bb27"
+      "duration": 19.128,
+      "sha256": "07d4c45b5a3c64d52cee048384cd197abc40dd45ce3bd12991124979411250c7",
+      "content_sha256": "413c2e95df724b89c23bcc062e1b9af304c6ea26778adc401ff9cd62f8901169"
     },
     "runtime/request/0": {
       "text": "模型调用从经过核验的配置开始。流式、结构化和工具能力，要依据实际探测，不能只看模型名称。",
@@ -967,6 +1051,48 @@ window.CXNarration = {
       "duration": 15.792,
       "sha256": "52a427f7c4b0203d0097fac807683a6b62f588104b6e02b9490a15d3cc9e65c8",
       "content_sha256": "070cddeaacfaa2dbd786aba7ef93978d86e443b9f298a381ac08f6ab110647c3"
+    },
+    "runtime/wallboard-drilldown/0": {
+      "text": "管理大屏从 Agent、任务和模型用量等汇总指标开始。",
+      "src": "assets/narration/runtime-wallboard-drilldown-01.mp3",
+      "duration": 5.856,
+      "sha256": "a99b5df7870828610052406a6f8b4b9361f69076ffde4396ba024c211507a9e3",
+      "content_sha256": "12a4d000d839d3867193b6efeb8b5bbc5fa94b7feb86b04abfc802462de2f39e"
+    },
+    "runtime/wallboard-drilldown/1": {
+      "text": "筛选条件必须处于已发布定义范围，不能任意扩大查询。",
+      "src": "assets/narration/runtime-wallboard-drilldown-02.mp3",
+      "duration": 5.832,
+      "sha256": "ad0b2697c475c131cc57e10dfe71e57ad3031ec73e5a0b40f792972e66a8b3c8",
+      "content_sha256": "a17a2f8e5dcdcca6e38a3f7f509058fe835c06fc9cb0bfe59114c0332ef0571a"
+    },
+    "runtime/wallboard-drilldown/2": {
+      "text": "打开明细时，同时检查大屏权限和对应数据读取权限。",
+      "src": "assets/narration/runtime-wallboard-drilldown-03.mp3",
+      "duration": 6.12,
+      "sha256": "c252f820bcc0c0c9e987c962a707def3f36419f58067a8d2b4e975182b9dc896",
+      "content_sha256": "68fdbd1234bd36bf23b51c65deccb8bd72c19fe207108bbf02c2e946d958ab85"
+    },
+    "runtime/wallboard-drilldown/3": {
+      "text": "每种明细按自己的对象权限核验，不从汇总数字推断访问权。",
+      "src": "assets/narration/runtime-wallboard-drilldown-04.mp3",
+      "duration": 6.576,
+      "sha256": "82beb1a64bcf784c4db680c6131039616850567b8775c527d85e2b29d2b6f880",
+      "content_sha256": "b986f9facbe0e465fd1ff0caee192d2a754a67382d968656b99372d577433f5f"
+    },
+    "runtime/wallboard-drilldown/4": {
+      "text": "游标绑定定义与筛选，每页重新检查权限和读取范围。",
+      "src": "assets/narration/runtime-wallboard-drilldown-05.mp3",
+      "duration": 6.048,
+      "sha256": "6363876664ae62d6234449a99a1e221410915a403725ba556305c450c08ac67d",
+      "content_sha256": "b47c2cdf4abfc223fd46891f24a617e2cdf5d75d6cad7b6c85871baf5355ec35"
+    },
+    "runtime/wallboard-drilldown/5": {
+      "text": "权限撤销后拒绝重新打开与继续翻页，并清理过期的明细状态。",
+      "src": "assets/narration/runtime-wallboard-drilldown-06.mp3",
+      "duration": 6.984,
+      "sha256": "dc7b63f5420b5a26248e6aee21d4494957ceacdf689ad684f392e79b15591d64",
+      "content_sha256": "17c1b2ff9764e7f17b8ceb5e7b9b25d7d5f8ac012c2cd6d6cc4f4badb524ebed"
     },
     "integrations/chapter-introduction/0": {
       "text": "接下来是能力与接入。这一页介绍川序如何按契约连接工具、技能和外部智能体。我们会先看技能与工具的受控调用，再看协议与网关的版本化接入。",
@@ -1151,5 +1277,5 @@ window.CXNarration = {
       "content_sha256": "c60e248dccc507e03f737d230528ad8e3a40b44c18531495f6be84ba3caee689"
     }
   },
-  "audio_seconds": 2037.384
+  "audio_seconds": 2174.256
 };
