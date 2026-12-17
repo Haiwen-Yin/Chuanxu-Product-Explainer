@@ -1,7 +1,7 @@
 {
-  "product_version": "5.1.0",
-  "voice": "zh-CN-XiaoxiaoNeural",
-  "rate": "-5%",
+  "product_version": "5.1.1",
+  "voice": "cmn · espeak-ng (offline preview)",
+  "rate": "155 wpm",
   "gap_seconds": 0.3,
   "scenes": {
     "collaboration/attempt-evidence": [
@@ -256,6 +256,15 @@
       "选择授权、拒绝或恢复角色权限，并填写原因。恢复角色权限会移除对应的直接覆盖。输入框、下拉框和保存按钮等高对齐，窄屏上自动换行。",
       "保存绑定当前权限版本，并记录审计。成功或失败反馈留在弹窗内，加载失败可重试。遇到版本冲突时，先刷新再决定，不能用旧状态覆盖新的权限决定。",
       "操作完成后关闭弹窗，焦点返回原来的按钮。键盘可以用 Esc 退出，Tab 在窗口内循环。中英文、明暗主题和手机布局保持一致，让权限操作清楚可用。"
+    ],
+    "runtime/self-contained-isolation": [
+      "先区分平台和外部 Agent 宿主。Linux x86-64 平台包内置 Python 3.14 与所选数据库依赖。服务启动前检查运行时文件。",
+      "每次平台安装只选择一个数据库底座。驱动与配置按后端隔离。崖山数据库需要二十三点五点八或更高版本。",
+      "外部宿主独立部署 Skill。运行时按发起 Agent 身份访问平台，平台仍在读取时重新检查授权。",
+      "平台中立 Skill 不代表所有宿主系统都已验证。Linux ARM64、macOS ARM64 和 Windows 仍需要原生验收。",
+      "数据库 UID 和 GID 租约映射到 bubblewrap 命名空间。systemd 动态宿主身份和每实例状态目录彼此隔离。",
+      "Linux x86-64 实测了命名空间、只读根目录、seccomp、资源限制和默认拒网。撤销后，系统清理实例状态。"
     ]
-  }
+  },
+  "preview_notice": "New clips are offline espeak-ng Mandarin preview recordings and require editorial listening before release."
 }

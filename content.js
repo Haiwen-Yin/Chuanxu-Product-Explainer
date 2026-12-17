@@ -1,4 +1,4 @@
-/* Product explanations based on the Chuanxu v5.1.0 implementation and product guides. */
+/* Product explanations for the Chuanxu v5.1.1 implementation and verified product scope. */
 (() => {
   const node = (id, title, sub, icon = 'box') => ({ id, title, sub, icon });
   const step = (title, business, technical, active, event) => ({ title, business, technical, active: active.split(' '), event });
@@ -358,11 +358,27 @@
     step('翻页仍绑定原来的筛选范围。','按游标继续查看同一范围内的后续记录。','游标与发布定义和筛选绑定，每页重新核验权限，避免修改参数扩大查询。','page','PAGE → cursor and scope bound'),
     step('访问撤销后，旧结果也不可沿用。','关闭明细并重新打开，当前权限决定是否仍可读取。','撤权后拒绝刷新和后续翻页，并清除浏览器中已过期的明细状态。','revoke','REVOCATION → stale data cleared'),
   ]));
+
+  pages.runtime.scenes.push(scene('self-contained-isolation', '自包含运行与 Agent 本机隔离', '区分平台运行时、外部宿主身份与 Skill，并核对 Linux x86-64 的实际隔离边界。', [
+    node('platform','平台运行时','Linux x86-64 · Python 3.14','box'),
+    node('profile','选择数据库','Oracle · PostgreSQL · YashanDB','database'),
+    node('host','外部 Agent 宿主','平台外独立安装','plug'),
+    node('skill','平台中立 Skill','能力声明 · API 级别','file'),
+    node('identity','宿主身份与租约','DynamicUser · StateDirectory','key'),
+    node('sandbox','实际沙箱进程','bwrap · namespace · cgroup','shield'),
+  ], [
+    step('先区分平台与外部 Agent 宿主。','Linux x86-64 平台包内含 Python 3.14 和所选数据库依赖。外部 Agent 使用独立宿主运行时。','服务启动前核对运行时摘要、平台版本、CPU 和数据库 Profile；运行时不执行 pip。','platform','PLATFORM → bundled offline runtime'),
+    step('每次平台安装只选一个数据库底座。','统一社区版可选 Oracle、PostgreSQL 或 YashanDB。','驱动与配置按后端分离。YashanDB 原生客户端随对应运行时 Profile 校验。','profile','DATABASE → selected profile'),
+    step('外部宿主与平台服务分别部署。','Skill 包声明所需能力、输入、输出和 API 兼容性。','宿主按发起 Agent 身份携带凭证请求平台；平台仍在读取时核验授权。','host','HOST → Agent identity'),
+    step('同一份平台中立 Skill 不等于所有宿主系统已验证。','Skill 内容与 Linux、macOS ARM64、Windows x86-64/ARM64 宿主包分别交付。','Linux x86-64 有原生启动检查；其他目标目前只有静态归档与 CPU 文件头检查。Intel macOS 不在范围。','skill','SKILL → declared capability'),
+    step('数据库 UID/GID 租约进入隔离命名空间。','平台用 DynamicUser 提供短期宿主身份，并用独立 StateDirectory 保存该实例文件。','bwrap 用户命名空间内应用数据库租约 UID/GID。Host Manager 通过受保护协议管理租约，不修改系统账号数据库。','identity','LEASE → namespace identity'),
+    step('只有宿主观察到的真实沙箱进程才算隔离通过。','本机 Linux x86-64 实测文件、凭据、网络与资源边界，并在结束后撤销和回收状态。','检查 PID、mount、network、user、IPC、UTS namespace、seccomp、只读 root、cgroup 限制和默认拒网。','sandbox','OBSERVE → verified sandbox process'),
+  ]));
   const chapterIntroductions = Object.fromEntries(chapters.slice(1).map(chapter => [chapter.id, {
     id: 'chapter-introduction', name: '本页导览',
     steps: [{ title: chapter.name, business: pages[chapter.id].intro,
       technical: `依次介绍：${pages[chapter.id].scenes.map(scene => scene.name).join('、')}。`,
       active: [], event: 'CHAPTER INTRODUCTION' }],
   }]));
-  window.CX = { chapters, pages, overview, introduction, chapterIntroductions, version: '5.1.0' };
+  window.CX = { chapters, pages, overview, introduction, chapterIntroductions, version: '5.1.1' };
 })();

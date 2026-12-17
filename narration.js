@@ -1,13 +1,13 @@
-/* Prerecorded voice clips; no speech service is called during playback. */
+/* Offline prerecorded narration manifest. */
 window.CXNarration = {
   "schema": "chuanxu-prerecorded-narration/v1",
-  "product_version": "5.1.0",
+  "product_version": "5.1.1",
   "language": "zh-CN",
-  "voice": "zh-CN-XiaoxiaoNeural",
+  "voice": "cmn · espeak-ng (offline preview)",
   "generated_at": "2026-12-15T04:45:00.684943+00:00",
   "gap_seconds": 0.3,
-  "script_sha256": "c96b0e18e6bb5c472731466ed58b32e9f9c20d1fb08098b9a653203018e11bec",
-  "content_file_sha256": "0a085af804bd48cb6a3c90153aef9b74b914245c72a5ab06d4bc45d5d73cd8f1",
+  "script_sha256": "12f3e34a08b5e8c44f4c7ee59c2470e61e9df0755e50fe2a17a1f2f8f4f46e56",
+  "content_file_sha256": "d4bd0206a5e0c5cc0cb7c73962c47d0843be76e9ee3f1015955f04e33bd8a97f",
   "entries": {
     "index/introduction/0": {
       "text": "川序是以数据库为权威状态源的企业智能体基础设施。它连接身份、知识、任务、协作和执行证据，让团队能够核对谁在负责、依据是什么、工作到了哪一步。接下来，我们从一次工作的流转，了解川序如何运行。",
@@ -1275,7 +1275,49 @@ window.CXNarration = {
       "duration": 11.712,
       "sha256": "51ce5524416eebb33fef3e97535622d20878195001ad3a7d82b78c4614a4b58b",
       "content_sha256": "c60e248dccc507e03f737d230528ad8e3a40b44c18531495f6be84ba3caee689"
+    },
+    "runtime/self-contained-isolation/0": {
+      "text": "先区分平台和外部 Agent 宿主。Linux x86-64 平台包内置 Python 3.14 与所选数据库依赖。服务启动前检查运行时文件。",
+      "src": "assets/narration/v511-runtime-01.wav",
+      "duration": 15.306,
+      "sha256": "f6a3f0c7d0d745f9765088aba71f809f6c6e249134d3339674d591a06eea1a69",
+      "content_sha256": "4b449388ba61f1bdbf35ba57f496e9adec25d7bfc26ebae2635dca3d5c0d8673"
+    },
+    "runtime/self-contained-isolation/1": {
+      "text": "每次平台安装只选择一个数据库底座。驱动与配置按后端隔离。崖山数据库需要二十三点五点八或更高版本。",
+      "src": "assets/narration/v511-runtime-02.wav",
+      "duration": 14.345,
+      "sha256": "06785c4e0210acf53be9e0f4418d2099c195503d4ed52f2ad5cd4358c2c1bc0e",
+      "content_sha256": "6db86bda8381121b9b77d52fe1bf0e38bd726ff5abc68860fbb3cbe28ccdab86"
+    },
+    "runtime/self-contained-isolation/2": {
+      "text": "外部宿主独立部署 Skill。运行时按发起 Agent 身份访问平台，平台仍在读取时重新检查授权。",
+      "src": "assets/narration/v511-runtime-03.wav",
+      "duration": 11.975,
+      "sha256": "ba23ccd71bd6d5919a7c77ee295c6f2aa99781a43d088c61463755b0bf0455ab",
+      "content_sha256": "ca4adaedd72ee2d722046c087cdd7d385020b234842da473a438d418faa7fe7d"
+    },
+    "runtime/self-contained-isolation/3": {
+      "text": "平台中立 Skill 不代表所有宿主系统都已验证。Linux ARM64、macOS ARM64 和 Windows 仍需要原生验收。",
+      "src": "assets/narration/v511-runtime-04.wav",
+      "duration": 14.155,
+      "sha256": "0bf5f2b7f54ac1b4d95a433f83562e24f753486ac5dcca1a0130a8c815817301",
+      "content_sha256": "d876c09764247d691236a9c46d19ed77b53e5a153d3b94c28e481a2fe1d26368"
+    },
+    "runtime/self-contained-isolation/4": {
+      "text": "数据库 UID 和 GID 租约映射到 bubblewrap 命名空间。systemd 动态宿主身份和每实例状态目录彼此隔离。",
+      "src": "assets/narration/v511-runtime-05.wav",
+      "duration": 12.371,
+      "sha256": "268ebc20dfc10b2ede080af12de75fb3d5c7e25dc0c05467ceac8b080574e01b",
+      "content_sha256": "8e1439968372ed1290f4d062835d78ed3756757a37001e3496e6eea9bff5202e"
+    },
+    "runtime/self-contained-isolation/5": {
+      "text": "Linux x86-64 实测了命名空间、只读根目录、seccomp、资源限制和默认拒网。撤销后，系统清理实例状态。",
+      "src": "assets/narration/v511-runtime-06.wav",
+      "duration": 13.837,
+      "sha256": "e0c7312995836f41f4b193efca9f4949e099b630ec77a299a7a437929d58e425",
+      "content_sha256": "285ed9c36f3f4ecaa275ffc0fa10da9daf626307152072b4fbf5d7e395475d2d"
     }
   },
-  "audio_seconds": 2174.256
+  "audio_seconds": 2256.245
 };
