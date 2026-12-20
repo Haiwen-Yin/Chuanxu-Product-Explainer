@@ -1,6 +1,6 @@
 {
-  "product_version": "5.1.1",
-  "voice": "cmn · espeak-ng (offline preview)",
+  "product_version": "5.1.2",
+  "voice": "Mandarin · retained audio and espeak-ng",
   "rate": "155 wpm",
   "gap_seconds": 0.3,
   "scenes": {
@@ -75,10 +75,10 @@
       "接下来是协作与执行。从频道追查初始指令，看接收方如何用自己的身份接续任务，了解如何编写模板并在新会话中选择专家，再沿任务尝试核对恢复记录。"
     ],
     "governance/chapter-introduction": [
-      "接下来是身份与治理。先看双主体授权、外部智能体身份、权限弹窗和审计，再看注册之后如何持续受管工作。知识、记忆、工作事实和组织规则贯穿任务，规约义务与平台实际强制范围分别说明。"
+      "从人与智能体的授权交集出发，查看权限变更和审计记录。再跟随一次企业密钥轮换，核对审批、节点状态和历史证据。"
     ],
     "runtime/chapter-introduction": [
-      "接下来是模型与运行。我们会依次看请求的完整生命周期、未知结果与恢复、最终传输检查，以及管理大屏如何在当前授权下逐项下钻。重点是核对实际输入、输出和访问边界。"
+      "跟随一次模型请求，查看结果恢复、传输检查和大屏下钻。最后进入独立沙箱，核对权限移除、只读挂载与资源限制。"
     ],
     "knowledge/retrieval-explanations": [
       "先识别问题需要直接事实、关键词、关系还是多条件证据。",
@@ -264,7 +264,15 @@
       "平台中立 Skill 不代表所有宿主系统都已验证。Linux ARM64、macOS ARM64 和 Windows 仍需要原生验收。",
       "数据库 UID 和 GID 租约映射到 bubblewrap 命名空间。systemd 动态宿主身份和每实例状态目录彼此隔离。",
       "Linux x86-64 实测了命名空间、只读根目录、seccomp、资源限制和默认拒网。撤销后，系统清理实例状态。"
+    ],
+    "governance/key-rotation": [
+      "以模型回放为例，为新写入准备密钥，保留历史读取所需版本。",
+      "发起人填写原因，审批人核对对象和版本。",
+      "每个写入节点都要确认已准备好相同版本。",
+      "节点重新接管后，旧持有者不能用过期凭据提交。",
+      "混合签名要求两项证明都通过。审阅人还要按独立保存的公开策略，检查是否需要国密附签。",
+      "软件测试不能证明硬件资质或密评结论。国密和抗量子能力需要分别核验。"
     ]
   },
-  "preview_notice": "New clips are offline espeak-ng Mandarin preview recordings and require editorial listening before release."
+  "audio_note": "Changed clips use offline Mandarin synthesis. No human listening review recorded."
 }

@@ -1,4 +1,4 @@
-/* Product explanations for the Chuanxu v5.1.1 implementation and verified product scope. */
+/* Product explanations for the Chuanxu v5.1.2 implementation and verified product scope. */
 (() => {
   const node = (id, title, sub, icon = 'box') => ({ id, title, sub, icon });
   const step = (title, business, technical, active, event) => ({ title, business, technical, active: active.split(' '), event });
@@ -374,11 +374,29 @@
     step('数据库 UID/GID 租约进入隔离命名空间。','平台用 DynamicUser 提供短期宿主身份，并用独立 StateDirectory 保存该实例文件。','bwrap 用户命名空间内应用数据库租约 UID/GID。Host Manager 通过受保护协议管理租约，不修改系统账号数据库。','identity','LEASE → namespace identity'),
     step('只有宿主观察到的真实沙箱进程才算隔离通过。','本机 Linux x86-64 实测文件、凭据、网络与资源边界，并在结束后撤销和回收状态。','检查 PID、mount、network、user、IPC、UTS namespace、seccomp、只读 root、cgroup 限制和默认拒网。','sandbox','OBSERVE → verified sandbox process'),
   ]));
+
+  pages.runtime.intro='跟随一次模型请求，查看结果恢复、传输检查和大屏下钻。最后进入独立沙箱，核对权限移除、只读挂载与资源限制。';
+  pages.governance.intro='从人与智能体的授权交集出发，查看权限变更和审计记录。再跟随一次企业密钥轮换，核对审批、节点状态和历史证据。';
+  pages.governance.scenes.push(scene('key-rotation','企业密钥轮换与证据复核','一笔业务跨过密钥切换后，怎样读取历史记录并确认签发来源？',[
+    node('policy','选择用途','配置 · 回放 · Graph','key'),
+    node('review','双人审批','发起人与审阅人','shield'),
+    node('nodes','确认节点','过期确认须刷新','nodes'),
+    node('writer','切换写入','租约与版本检查','database'),
+    node('proof','复核证据','独立信任策略','file'),
+    node('limits','核对范围','设备与认证单列','shield')
+  ],[
+    step('先确定哪些数据需要换钥。','以模型回放为例，为新写入准备密钥，保留历史读取所需版本。','策略绑定产品、域、主体和用途。可选软件配置支持 SM4-GCM 加密与 SM3 摘要。','policy','POLICY · model replay'),
+    step('另一位有权限的人员复核申请。','发起人填写原因，审批人核对对象和版本。','执行时重新检查审批卡、参与者权限与目标摘要。变更范围后需要重新申请。','review','APPROVAL · independent review'),
+    step('节点离线时，切换等待。','每个写入节点都要确认已准备好相同版本。','数据库核对确认时间。超过六十秒的确认失效，返回的节点需要重新确认。','nodes','ACK · waiting for nodes'),
+    step('只有当前租约持有者能切换。','节点重新接管后，旧持有者不能用过期凭据提交。','在同一事务中核对租约、递增序号和策略版本。旧版本保留读取能力。','writer','FENCE · one writer epoch'),
+    step('离线核对导出的审计记录。','审阅人用独立保存的公开策略确认签发来源和内容完整性。','混合签名要求 Ed25519 和 ML-DSA-65 同时通过。按策略要求的 SM2 附签也必须通过。','proof','VERIFY · audit export'),
+    step('把软件能力和设备验收分开。','查看测试过的功能、当前配置和仍需核验的设备。','国密软件互操作不能证明硬件资质、密评结论或抗量子能力。历史验签不授予新权限。','limits','REPORT · verified scope')
+  ]));
   const chapterIntroductions = Object.fromEntries(chapters.slice(1).map(chapter => [chapter.id, {
     id: 'chapter-introduction', name: '本页导览',
     steps: [{ title: chapter.name, business: pages[chapter.id].intro,
       technical: `依次介绍：${pages[chapter.id].scenes.map(scene => scene.name).join('、')}。`,
       active: [], event: 'CHAPTER INTRODUCTION' }],
   }]));
-  window.CX = { chapters, pages, overview, introduction, chapterIntroductions, version: '5.1.1' };
+  window.CX = { chapters, pages, overview, introduction, chapterIntroductions, version: '5.1.2' };
 })();

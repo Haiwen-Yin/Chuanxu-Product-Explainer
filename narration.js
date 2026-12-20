@@ -1,13 +1,12 @@
-/* Offline prerecorded narration manifest. */
 window.CXNarration = {
   "schema": "chuanxu-prerecorded-narration/v1",
-  "product_version": "5.1.1",
+  "product_version": "5.1.2",
   "language": "zh-CN",
-  "voice": "cmn · espeak-ng (offline preview)",
-  "generated_at": "2026-12-15T04:45:00.684943+00:00",
+  "voice": "Mandarin · retained audio and espeak-ng",
+  "generated_at": "2026-12-20T02:46:14.236855+00:00",
   "gap_seconds": 0.3,
-  "script_sha256": "12f3e34a08b5e8c44f4c7ee59c2470e61e9df0755e50fe2a17a1f2f8f4f46e56",
-  "content_file_sha256": "d4bd0206a5e0c5cc0cb7c73962c47d0843be76e9ee3f1015955f04e33bd8a97f",
+  "script_sha256": "e9691fd86af96ea6176db8986fe18b39f92b1a9230366e3cf258513502e56a52",
+  "content_file_sha256": "096f0cf739b150aec8351549801e7c4d6bb3244415d79b4759eaf7803e779ac5",
   "entries": {
     "index/introduction/0": {
       "text": "川序是以数据库为权威状态源的企业智能体基础设施。它连接身份、知识、任务、协作和执行证据，让团队能够核对谁在负责、依据是什么、工作到了哪一步。接下来，我们从一次工作的流转，了解川序如何运行。",
@@ -703,11 +702,11 @@ window.CXNarration = {
       "content_sha256": "19287adf4e8ad93809e77e9df10bf12e7410d36c6d1c669ec4a6406f15db452d"
     },
     "governance/chapter-introduction/0": {
-      "text": "接下来是身份与治理。先看双主体授权、外部智能体身份、权限弹窗和审计，再看注册之后如何持续受管工作。知识、记忆、工作事实和组织规则贯穿任务，规约义务与平台实际强制范围分别说明。",
-      "src": "assets/narration/governance-chapter-introduction-01.mp3",
-      "duration": 21.432,
-      "sha256": "3d65c8a3d44fe7886f34399fe7b8aab40976d485f11840c5a1ca2c6c1cec6767",
-      "content_sha256": "2565d5b79842f4488b6190056acb1a99209967b92144cd23d691ab48fe19ccb1"
+      "text": "从人与智能体的授权交集出发，查看权限变更和审计记录。再跟随一次企业密钥轮换，核对审批、节点状态和历史证据。",
+      "src": "assets/narration/v512-governance-chapter-introduction-0.wav",
+      "duration": 16.037,
+      "sha256": "6d8f1f73615cc80f5651a0a749e071eb1eb42d55fd85aa756e0db01bda521380",
+      "content_sha256": "0aa70bf3f9ad692fb8d2a1f15737529e1afd07237a937107f0f0873d4d388811"
     },
     "governance/intersection/0": {
       "text": "权限治理先确认谁在发起。人的会话、组织和角色，共同参与当前权限计算。",
@@ -920,11 +919,11 @@ window.CXNarration = {
       "content_sha256": "006d53cd6c32de35ef1258a056858bdc8bdda9629047a5be4035e073b07d51bf"
     },
     "runtime/chapter-introduction/0": {
-      "text": "接下来是模型与运行。我们会依次看请求的完整生命周期、未知结果与恢复、最终传输检查，以及管理大屏如何在当前授权下逐项下钻。重点是核对实际输入、输出和访问边界。",
-      "src": "assets/narration/runtime-chapter-introduction-01.mp3",
-      "duration": 19.128,
-      "sha256": "07d4c45b5a3c64d52cee048384cd197abc40dd45ce3bd12991124979411250c7",
-      "content_sha256": "413c2e95df724b89c23bcc062e1b9af304c6ea26778adc401ff9cd62f8901169"
+      "text": "跟随一次模型请求，查看结果恢复、传输检查和大屏下钻。最后进入独立沙箱，核对权限移除、只读挂载与资源限制。",
+      "src": "assets/narration/v512-runtime-chapter-introduction-0.wav",
+      "duration": 15.845,
+      "sha256": "50371e80290c85c1305e01bbc0d0e53501fe66ab00de71dc83b76101bc571a4d",
+      "content_sha256": "476428d828adc8b0f81914e5bb6f7b66267f16bda09597d38997b14ba100875e"
     },
     "runtime/request/0": {
       "text": "模型调用从经过核验的配置开始。流式、结构化和工具能力，要依据实际探测，不能只看模型名称。",
@@ -1281,43 +1280,85 @@ window.CXNarration = {
       "src": "assets/narration/v511-runtime-01.wav",
       "duration": 15.306,
       "sha256": "f6a3f0c7d0d745f9765088aba71f809f6c6e249134d3339674d591a06eea1a69",
-      "content_sha256": "4b449388ba61f1bdbf35ba57f496e9adec25d7bfc26ebae2635dca3d5c0d8673"
+      "content_sha256": "f6bef06fbc16c135c2aea12300ebcf315ba0b2401bdb02bb3eba4047ae3d7043"
     },
     "runtime/self-contained-isolation/1": {
       "text": "每次平台安装只选择一个数据库底座。驱动与配置按后端隔离。崖山数据库需要二十三点五点八或更高版本。",
       "src": "assets/narration/v511-runtime-02.wav",
       "duration": 14.345,
       "sha256": "06785c4e0210acf53be9e0f4418d2099c195503d4ed52f2ad5cd4358c2c1bc0e",
-      "content_sha256": "6db86bda8381121b9b77d52fe1bf0e38bd726ff5abc68860fbb3cbe28ccdab86"
+      "content_sha256": "f9a863dc7813651f8d4e3c20d79dff754a3b56ac2e9ff564e41880bb07900e94"
     },
     "runtime/self-contained-isolation/2": {
       "text": "外部宿主独立部署 Skill。运行时按发起 Agent 身份访问平台，平台仍在读取时重新检查授权。",
       "src": "assets/narration/v511-runtime-03.wav",
       "duration": 11.975,
       "sha256": "ba23ccd71bd6d5919a7c77ee295c6f2aa99781a43d088c61463755b0bf0455ab",
-      "content_sha256": "ca4adaedd72ee2d722046c087cdd7d385020b234842da473a438d418faa7fe7d"
+      "content_sha256": "4f75b0fe6d664c446370cbc7aec8e635f5a49a1e4b4e835dbd243c4e831112fe"
     },
     "runtime/self-contained-isolation/3": {
       "text": "平台中立 Skill 不代表所有宿主系统都已验证。Linux ARM64、macOS ARM64 和 Windows 仍需要原生验收。",
       "src": "assets/narration/v511-runtime-04.wav",
       "duration": 14.155,
       "sha256": "0bf5f2b7f54ac1b4d95a433f83562e24f753486ac5dcca1a0130a8c815817301",
-      "content_sha256": "d876c09764247d691236a9c46d19ed77b53e5a153d3b94c28e481a2fe1d26368"
+      "content_sha256": "d9ce0f10d6302c1f46129b5486a053b9c81b972e35f332b0530e0c251b1585d2"
     },
     "runtime/self-contained-isolation/4": {
       "text": "数据库 UID 和 GID 租约映射到 bubblewrap 命名空间。systemd 动态宿主身份和每实例状态目录彼此隔离。",
       "src": "assets/narration/v511-runtime-05.wav",
       "duration": 12.371,
       "sha256": "268ebc20dfc10b2ede080af12de75fb3d5c7e25dc0c05467ceac8b080574e01b",
-      "content_sha256": "8e1439968372ed1290f4d062835d78ed3756757a37001e3496e6eea9bff5202e"
+      "content_sha256": "19343bb986e6867581d82ee08a1899868f1da08bcd7b72495474a121f3513938"
     },
     "runtime/self-contained-isolation/5": {
       "text": "Linux x86-64 实测了命名空间、只读根目录、seccomp、资源限制和默认拒网。撤销后，系统清理实例状态。",
       "src": "assets/narration/v511-runtime-06.wav",
       "duration": 13.837,
       "sha256": "e0c7312995836f41f4b193efca9f4949e099b630ec77a299a7a437929d58e425",
-      "content_sha256": "285ed9c36f3f4ecaa275ffc0fa10da9daf626307152072b4fbf5d7e395475d2d"
+      "content_sha256": "6a17c7277208b6d262417ff4feb93a9a4fe57de34b1c3a2e31d9b62ed8d1dae6"
+    },
+    "governance/key-rotation/0": {
+      "text": "以模型回放为例，为新写入准备密钥，保留历史读取所需版本。",
+      "src": "assets/narration/v512-governance-key-rotation-0.wav",
+      "duration": 7.928,
+      "sha256": "34ec6346e15eeab27d0a5906d0d85e4d5b9328de95907b2e9e3f2ca960c6b8fb",
+      "content_sha256": "c4a2c2370db2a61ea4b5360dfd3ce332b3a4645beb3f33748428565ac777e5ed"
+    },
+    "governance/key-rotation/1": {
+      "text": "发起人填写原因，审批人核对对象和版本。",
+      "src": "assets/narration/v512-governance-key-rotation-1.wav",
+      "duration": 5.691,
+      "sha256": "9c4209a6c105ce7b5f9123d3a022e2fb7cb77a13c1b07dfb44af65f74b770d61",
+      "content_sha256": "6bc0109316ebe0c19b3d8f1f788f7746cab4ff5efbd8f83be31312259eb5e831"
+    },
+    "governance/key-rotation/2": {
+      "text": "每个写入节点都要确认已准备好相同版本。",
+      "src": "assets/narration/v512-governance-key-rotation-2.wav",
+      "duration": 5.726,
+      "sha256": "1ad35a12a6a0a75badc47a5ba27ad40108fad665445e59a79f1d17e5eed565f9",
+      "content_sha256": "81ada00bae0e46644c2d28f3af53c4dc29b1f0132b362eb5bed3abab9c68c2bc"
+    },
+    "governance/key-rotation/3": {
+      "text": "节点重新接管后，旧持有者不能用过期凭据提交。",
+      "src": "assets/narration/v512-governance-key-rotation-3.wav",
+      "duration": 6.909,
+      "sha256": "a6393535fa114fdb5e4c18b28c0f797bd00e49df1f95c0661004d2a470d86252",
+      "content_sha256": "ea7a044d53e20a8d8c58cbcd9f86642ca98eb70920c6a1eca2dd4ada9992540e"
+    },
+    "governance/key-rotation/4": {
+      "text": "混合签名要求两项证明都通过。审阅人还要按独立保存的公开策略，检查是否需要国密附签。",
+      "src": "assets/narration/v512-governance-key-rotation-4.wav",
+      "duration": 12.451,
+      "sha256": "c50f1cd7a9562ed2cf5ae0d39ff2614b9d6c5a3da7c5016fffb7e768190756ca",
+      "content_sha256": "3b7247372d5af58c2c4fc5db68e95945b9a56030719d7b09df3493a91f98b768"
+    },
+    "governance/key-rotation/5": {
+      "text": "软件测试不能证明硬件资质或密评结论。国密和抗量子能力需要分别核验。",
+      "src": "assets/narration/v512-governance-key-rotation-5.wav",
+      "duration": 10.113,
+      "sha256": "e29fe00a374df666e08a6f70d0d0bd7141c0ec38d2192ce8d14a3d0845cef624",
+      "content_sha256": "cc1779d3a243ea38eeb0f1c4617e52e8e6535cf9dcc1237ee34ec159f49272ec"
     }
   },
-  "audio_seconds": 2256.245
+  "audio_seconds": 2296.385
 };
