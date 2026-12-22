@@ -1,12 +1,12 @@
 window.CXNarration = {
   "schema": "chuanxu-prerecorded-narration/v1",
-  "product_version": "5.1.2",
+  "product_version": "5.1.3",
   "language": "zh-CN",
   "voice": "Mandarin · retained audio and espeak-ng",
-  "generated_at": "2026-12-20T02:46:14.236855+00:00",
+  "generated_at": "2026-12-22T07:29:55.540448+00:00",
   "gap_seconds": 0.3,
-  "script_sha256": "e9691fd86af96ea6176db8986fe18b39f92b1a9230366e3cf258513502e56a52",
-  "content_file_sha256": "096f0cf739b150aec8351549801e7c4d6bb3244415d79b4759eaf7803e779ac5",
+  "script_sha256": "8df8881025263ed6fb68cbd934129e4a6341045f4060f4923ef1d688466b4ab8",
+  "content_file_sha256": "7981d5f47fa08c526a4249e49eff8c54d6d55631990d4de176ffab4a29d3cca9",
   "entries": {
     "index/introduction/0": {
       "text": "川序是以数据库为权威状态源的企业智能体基础设施。它连接身份、知识、任务、协作和执行证据，让团队能够核对谁在负责、依据是什么、工作到了哪一步。接下来，我们从一次工作的流转，了解川序如何运行。",
@@ -485,11 +485,11 @@ window.CXNarration = {
       "content_sha256": "07ff5a083ee92efdee40b35fd24a1633c08f615399e46df394ba036bfb03e2ba"
     },
     "collaboration/chapter-introduction/0": {
-      "text": "接下来是协作与执行。从频道追查初始指令，看接收方如何用自己的身份接续任务，了解如何编写模板并在新会话中选择专家，再沿任务尝试核对恢复记录。",
-      "src": "assets/narration/collaboration-chapter-introduction-01.mp3",
-      "duration": 16.032,
-      "sha256": "ac69dc807f5ccab43eeda5f1946b9456a3e3339612a2ec47ccd1b4521dee6e5f",
-      "content_sha256": "82d62074310877a4b62d73a2411d5bb47c7017280f507d0dcf99ce3af2587f79"
+      "text": "从频道中的原始需求出发，查看任务分支、协作交接和恢复证据。再跟随一次计价接口变更，找到需要复核的调用方。",
+      "src": "assets/narration/v513-collaboration-chapter-introduction-0.wav",
+      "duration": 15.501,
+      "sha256": "010a30a60da1b047a553e40ffd59a502a5337bbf5a9a73827193f3ce38224417",
+      "content_sha256": "430a93c8198e9e48fe62df5542259ba719a08fcbbad95f070724071841e4b3b8"
     },
     "collaboration/handoff/0": {
       "text": "协作从明确工作开始。工作对象记录目标、责任和验收条件，具体任务承载执行步骤。",
@@ -919,11 +919,11 @@ window.CXNarration = {
       "content_sha256": "006d53cd6c32de35ef1258a056858bdc8bdda9629047a5be4035e073b07d51bf"
     },
     "runtime/chapter-introduction/0": {
-      "text": "跟随一次模型请求，查看结果恢复、传输检查和大屏下钻。最后进入独立沙箱，核对权限移除、只读挂载与资源限制。",
-      "src": "assets/narration/v512-runtime-chapter-introduction-0.wav",
-      "duration": 15.845,
-      "sha256": "50371e80290c85c1305e01bbc0d0e53501fe66ab00de71dc83b76101bc571a4d",
-      "content_sha256": "476428d828adc8b0f81914e5bb6f7b66267f16bda09597d38997b14ba100875e"
+      "text": "跟随一次模型请求，查看结果恢复、运行隔离与授权边界。再从监控页定位停滞任务，进入全屏汇报。",
+      "src": "assets/narration/v513-runtime-chapter-introduction-0.wav",
+      "duration": 13.784,
+      "sha256": "8eb7eadb1bb12ac9ebfe386886b836e1d8c96d9a83be9619bbb08a142fbdac83",
+      "content_sha256": "abcb3f189ce2664711f866fcbd0392d1ceaee352a5524e34c32bf1069621e444"
     },
     "runtime/request/0": {
       "text": "模型调用从经过核验的配置开始。流式、结构化和工具能力，要依据实际探测，不能只看模型名称。",
@@ -1358,7 +1358,91 @@ window.CXNarration = {
       "duration": 10.113,
       "sha256": "e29fe00a374df666e08a6f70d0d0bd7141c0ec38d2192ce8d14a3d0845cef624",
       "content_sha256": "cc1779d3a243ea38eeb0f1c4617e52e8e6535cf9dcc1237ee34ec159f49272ec"
+    },
+    "runtime/operations-board/0": {
+      "text": "在线数量、忙碌数量和运行任务分别显示，避免把登记总量理解为并发量。",
+      "src": "assets/narration/v513-runtime-operations-board-0.wav",
+      "duration": 9.781,
+      "sha256": "af6e6563ff4b9b0fa3d7cf175d7c8671fc2d28538cac15ecdad6a0eded85a9bb",
+      "content_sha256": "df635646f9ac4e29dd5ee9b8300a28a99b4dc2ec9c85ae0e30df36740214e7b6"
+    },
+    "runtime/operations-board/1": {
+      "text": "选中停滞指标，查看筛选后的智能体清单，再定位异常。",
+      "src": "assets/narration/v513-runtime-operations-board-1.wav",
+      "duration": 7.778,
+      "sha256": "d0a25f3c0407ec42aec5ec68612f1de20025b46ce8a834b731a1bee8b78995fb",
+      "content_sha256": "4af9c6479fd2cbdf295cd0420cf2b5a0479425a04898faddaf228c5ed10d6401"
+    },
+    "runtime/operations-board/2": {
+      "text": "打开监控页不会自动确认通知。",
+      "src": "assets/narration/v513-runtime-operations-board-2.wav",
+      "duration": 4.585,
+      "sha256": "cc28b00ee1ae6a3f6e44ed17fe41425f8d97bf77704f8029675682bb402e9d29",
+      "content_sha256": "94edd276033b54e1a78bc9f42a345f19184f1b5f99116392cd3a385b18b9b77c"
+    },
+    "runtime/operations-board/3": {
+      "text": "在已发布的范围内汇报在线占比、任务规模和风险。",
+      "src": "assets/narration/v513-runtime-operations-board-3.wav",
+      "duration": 6.546,
+      "sha256": "52a7d7954da8d5ad36c60efa9452b5c6b6fc4c43ed8002bdc5dd69ac20124d80",
+      "content_sha256": "259530dbc0d937058ebd75acf1bd332f1e1ba58aa508fbce38eb5dd45bb065ec"
+    },
+    "runtime/operations-board/4": {
+      "text": "无样本的日期保留空缺。不同货币的费用不合计。",
+      "src": "assets/narration/v513-runtime-operations-board-4.wav",
+      "duration": 6.381,
+      "sha256": "2c4552b4eeb5d4fa8dc1abbd7a84df50970025255f5faf0ae616b43a05972fbb",
+      "content_sha256": "5567fcb7e468522c191bd7ce680261792ddd9a596523fb82a59ad3b5f8783873"
+    },
+    "runtime/operations-board/5": {
+      "text": "刷新失败会提示数据可能过期。失去访问权限时，大屏清除已有显示。",
+      "src": "assets/narration/v513-runtime-operations-board-5.wav",
+      "duration": 9.811,
+      "sha256": "5768bed9cc7d7e35ca17bfe3b4af902f1c567dc4471d7bf9590c1ede0d65a701",
+      "content_sha256": "fa7a4f77391a28b22df49da8fc444b37c949ac4fd9f73dec75ada6fd676b0533"
+    },
+    "collaboration/code-impact/0": {
+      "text": "保留最初的币种需求，明确本次审阅的提交。",
+      "src": "assets/narration/v513-collaboration-code-impact-0.wav",
+      "duration": 5.796,
+      "sha256": "84d1e8df1ee464660e7a17ce195ed716de2a799357ed06eac18f12700e16c6d7",
+      "content_sha256": "d6de9d78da04e6b5dbf7d2bcb5e76592f4e8071f472dee012484c89eb5e46dbe"
+    },
+    "collaboration/code-impact/1": {
+      "text": "直接调用位于接口文件第四行。继续查看提交订单的上游调用。",
+      "src": "assets/narration/v513-collaboration-code-impact-1.wav",
+      "duration": 8.498,
+      "sha256": "71278e4f01cf206f5c3d68a7af2280b77b91ed9e4dcf2383f85aa87159627053",
+      "content_sha256": "2df036007307c4f644c7be62037652e3a86ebbd779c3e1b16c0c28d19314d83c"
+    },
+    "collaboration/code-impact/2": {
+      "text": "在当前数据库的迁移文件中核对金额列，单列运行时拼接的语句。",
+      "src": "assets/narration/v513-collaboration-code-impact-2.wav",
+      "duration": 8.632,
+      "sha256": "218aff935f1b0ea6704ac14871fa43649ccd9fb4c698accddce00f721d76d0fe",
+      "content_sha256": "1c771f8edb5ae48fdf127c894c4532a24cea80f04aa24e1edae4420bb8bb41a7"
+    },
+    "collaboration/code-impact/3": {
+      "text": "一侧增加币种，另一侧增加税额。合并前需要确认调用约定。",
+      "src": "assets/narration/v513-collaboration-code-impact-3.wav",
+      "duration": 8.255,
+      "sha256": "e025090716d2de38d56660c372d1a0b8376627681aded8c17c58e44aa938a619",
+      "content_sha256": "6aaa3c2e15025c2f52cdc0c077377009cbfad5df7ba35bd0736b83ac9bad9434"
+    },
+    "collaboration/code-impact/4": {
+      "text": "接收者按自己的权限查询可见来源。",
+      "src": "assets/narration/v513-collaboration-code-impact-4.wav",
+      "duration": 4.979,
+      "sha256": "49cc2543bd82a0ef9317079102ab2321ea2bfdbc14c95817f1ec871f6047b936",
+      "content_sha256": "d164560f255a90fbdad95ef05ff303a2a163ad5690d5c3792f8631a724839e3a"
+    },
+    "collaboration/code-impact/5": {
+      "text": "建议补测跨币种下单。没有对应执行材料时保留未验证状态。",
+      "src": "assets/narration/v513-collaboration-code-impact-5.wav",
+      "duration": 8.432,
+      "sha256": "f463811c4dc24f38ebcaaa7b864949e59acd589d9684d37e4b5bd466f23213f5",
+      "content_sha256": "53932590a7e5ae07f2a7c8e897e1012ca446bc0a800458b72b8f9d8c1b73d577"
     }
   },
-  "audio_seconds": 2296.385
+  "audio_seconds": 2383.267
 };

@@ -1,11 +1,11 @@
 {
   "schema": "chuanxu-versioned-product-demo/v1",
-  "product_version": "5.1.2",
-  "generated_at": "2026-12-20T02:51:36.170585+00:00",
+  "product_version": "5.1.3",
+  "generated_at": "2026-12-22T07:37:45.574832+00:00",
   "entry": "index.html",
   "pages": 7,
-  "scenes": 30,
-  "steps": 193,
+  "scenes": 32,
+  "steps": 205,
   "requires_network": false,
   "explanations": "simultaneous_function_and_implementation",
   "global_tour": {
@@ -20,7 +20,7 @@
     "automatic_fullscreen": false,
     "step_gap_seconds": 0.3,
     "page_speech_lead_seconds": 0.5,
-    "audio_seconds": 2296.385
+    "audio_seconds": 2383.267
   },
   "background_sound": {
     "enabled_by_default": true,
@@ -39,10 +39,10 @@
     "app.js": "a18b21eb96c4881fbf7e7c107d81c3be6fa9c98e8ce23417e540d5aa5a5c11cd",
     "tour.js": "9d0d0eded3d123afafb7284dc9ed6fb4c8bbfd1cd3fd9e52a287aef43fd393af",
     "sound.js": "e48f1252e5a57ac4ed666cf5c3fb9360d23f2dafb2306c47039aff9328c8329d",
-    "content.js": "096f0cf739b150aec8351549801e7c4d6bb3244415d79b4759eaf7803e779ac5",
-    "narration.js": "d5af5c34a34ab736a072df231de1b0c3c9a96baa3c93c47bea6e8c798927619a",
-    "narration-script.json": "e9691fd86af96ea6176db8986fe18b39f92b1a9230366e3cf258513502e56a52",
-    "README.md": "28449f11836326518dd0c35d14c0d2e26bc3f4d2710124f0b11cc705182328e3",
+    "content.js": "7981d5f47fa08c526a4249e49eff8c54d6d55631990d4de176ffab4a29d3cca9",
+    "narration.js": "6575bc4675511e1e011a0824a2e1b0987ba66dd764b2bb1927aa13bdd0d44a06",
+    "narration-script.json": "8df8881025263ed6fb68cbd934129e4a6341045f4060f4923ef1d688466b4ab8",
+    "README.md": "064925b329d3c50174bed52a8076b46269e8746ec885a8ae77a180c52da94992",
     "assets/chuanxu-logo-zh.svg": "86c4bb21b8b146a68bb7ec2f0350b5d53c0ab446dd28412a970d15b059886a8c",
     "assets/chuanxu-mark.svg": "20740b21f737fa9ca677486fabdd5d5b7875cd5f5bd98e8295304cc4674a5318",
     "assets/narration/index-introduction-01.mp3": "de694f623dd7bbfba7ad0639119410e0be49c9a247233fb66f1871f568260282",
@@ -113,7 +113,7 @@
     "assets/narration/knowledge-retrieval-explanations-04.mp3": "79cc6de4fa64b302ea80643a78127704307312c639f31901029f916e331d2b3d",
     "assets/narration/knowledge-retrieval-explanations-05.mp3": "be9d1f884d2a1678afd99c5b864561ccac238086103e2fef73530180ddcb3baa",
     "assets/narration/knowledge-retrieval-explanations-06.mp3": "8928dd1be2bb33228a98efceaa69ed19669074e619ea18fb7184ef04267bab2e",
-    "assets/narration/collaboration-chapter-introduction-01.mp3": "ac69dc807f5ccab43eeda5f1946b9456a3e3339612a2ec47ccd1b4521dee6e5f",
+    "assets/narration/v513-collaboration-chapter-introduction-0.wav": "010a30a60da1b047a553e40ffd59a502a5337bbf5a9a73827193f3ce38224417",
     "assets/narration/collaboration-handoff-01.mp3": "64fd3fc98c657999395568fc668cd144c73471321ccc98d741e21b5c8dd128a1",
     "assets/narration/collaboration-handoff-02.mp3": "9ea900826945b056e96485ec1f98c7122615fe4a96873512ee2eecbdc190c963",
     "assets/narration/collaboration-handoff-03.mp3": "e980d7689c71810f57e85e8b10996a5f34803c050b2b592786aab0d253481fae",
@@ -175,7 +175,7 @@
     "assets/narration/governance-managed-work-04.mp3": "c11adc3145a65f6766f3cb5b37ba32a5c719b65247a55a4d3f2a1d5567bf56a2",
     "assets/narration/governance-managed-work-05.mp3": "d73c9f2357cc4d669a8e20f89c972323e0bf80e993945de7afa073b77bc07c90",
     "assets/narration/governance-managed-work-06.mp3": "056e97d23911c93d67d8d09cfcef5e4bce347baf513ad809db206a8c33decc6c",
-    "assets/narration/v512-runtime-chapter-introduction-0.wav": "50371e80290c85c1305e01bbc0d0e53501fe66ab00de71dc83b76101bc571a4d",
+    "assets/narration/v513-runtime-chapter-introduction-0.wav": "8eb7eadb1bb12ac9ebfe386886b836e1d8c96d9a83be9619bbb08a142fbdac83",
     "assets/narration/runtime-request-01.mp3": "f4344eb37b8bd5a9066a0356831a65957c622a1ef6efced04387140bf9284fd4",
     "assets/narration/runtime-request-02.mp3": "0c6a5232dd0141e6f0a4110dfca9651f1c32c7d9ab4615a4cae51ba8959d6735",
     "assets/narration/runtime-request-03.mp3": "c372b57758c2597a78e2d25cdc5c67d3fe8e4e971ad8e8c395a18776992727c6",
@@ -237,6 +237,18 @@
     "assets/narration/v512-governance-key-rotation-2.wav": "1ad35a12a6a0a75badc47a5ba27ad40108fad665445e59a79f1d17e5eed565f9",
     "assets/narration/v512-governance-key-rotation-3.wav": "a6393535fa114fdb5e4c18b28c0f797bd00e49df1f95c0661004d2a470d86252",
     "assets/narration/v512-governance-key-rotation-4.wav": "c50f1cd7a9562ed2cf5ae0d39ff2614b9d6c5a3da7c5016fffb7e768190756ca",
-    "assets/narration/v512-governance-key-rotation-5.wav": "e29fe00a374df666e08a6f70d0d0bd7141c0ec38d2192ce8d14a3d0845cef624"
+    "assets/narration/v512-governance-key-rotation-5.wav": "e29fe00a374df666e08a6f70d0d0bd7141c0ec38d2192ce8d14a3d0845cef624",
+    "assets/narration/v513-runtime-operations-board-0.wav": "af6e6563ff4b9b0fa3d7cf175d7c8671fc2d28538cac15ecdad6a0eded85a9bb",
+    "assets/narration/v513-runtime-operations-board-1.wav": "d0a25f3c0407ec42aec5ec68612f1de20025b46ce8a834b731a1bee8b78995fb",
+    "assets/narration/v513-runtime-operations-board-2.wav": "cc28b00ee1ae6a3f6e44ed17fe41425f8d97bf77704f8029675682bb402e9d29",
+    "assets/narration/v513-runtime-operations-board-3.wav": "52a7d7954da8d5ad36c60efa9452b5c6b6fc4c43ed8002bdc5dd69ac20124d80",
+    "assets/narration/v513-runtime-operations-board-4.wav": "2c4552b4eeb5d4fa8dc1abbd7a84df50970025255f5faf0ae616b43a05972fbb",
+    "assets/narration/v513-runtime-operations-board-5.wav": "5768bed9cc7d7e35ca17bfe3b4af902f1c567dc4471d7bf9590c1ede0d65a701",
+    "assets/narration/v513-collaboration-code-impact-0.wav": "84d1e8df1ee464660e7a17ce195ed716de2a799357ed06eac18f12700e16c6d7",
+    "assets/narration/v513-collaboration-code-impact-1.wav": "71278e4f01cf206f5c3d68a7af2280b77b91ed9e4dcf2383f85aa87159627053",
+    "assets/narration/v513-collaboration-code-impact-2.wav": "218aff935f1b0ea6704ac14871fa43649ccd9fb4c698accddce00f721d76d0fe",
+    "assets/narration/v513-collaboration-code-impact-3.wav": "e025090716d2de38d56660c372d1a0b8376627681aded8c17c58e44aa938a619",
+    "assets/narration/v513-collaboration-code-impact-4.wav": "49cc2543bd82a0ef9317079102ab2321ea2bfdbc14c95817f1ec871f6047b936",
+    "assets/narration/v513-collaboration-code-impact-5.wav": "f463811c4dc24f38ebcaaa7b864949e59acd589d9684d37e4b5bd466f23213f5"
   }
 }

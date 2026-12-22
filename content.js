@@ -1,4 +1,4 @@
-/* Product explanations for the Chuanxu v5.1.2 implementation and verified product scope. */
+/* Product explanations for the Chuanxu v5.1.3 implementation and verified product scope. */
 (() => {
   const node = (id, title, sub, icon = 'box') => ({ id, title, sub, icon });
   const step = (title, business, technical, active, event) => ({ title, business, technical, active: active.split(' '), event });
@@ -392,11 +392,44 @@
     step('离线核对导出的审计记录。','审阅人用独立保存的公开策略确认签发来源和内容完整性。','混合签名要求 Ed25519 和 ML-DSA-65 同时通过。按策略要求的 SM2 附签也必须通过。','proof','VERIFY · audit export'),
     step('把软件能力和设备验收分开。','查看测试过的功能、当前配置和仍需核验的设备。','国密软件互操作不能证明硬件资质、密评结论或抗量子能力。历史验签不授予新权限。','limits','REPORT · verified scope')
   ]));
+
+  pages.collaboration.intro='从频道中的原始需求出发，查看任务分支、协作交接和恢复证据。再跟随一次计价接口变更，找到需要复核的调用方。';
+  pages.runtime.intro='跟随一次模型请求，查看结果恢复、运行隔离与授权边界。再从监控页定位停滞任务，进入全屏汇报。';
+  pages.collaboration.scenes.push(scene('code-impact','计价接口变更','给价格接口增加币种参数，谁需要同步修改？',[
+    node('pin','固定提交','订单仓库 · 修订 A','file'),
+    node('call','定位调用','定义与调用位置','nodes'),
+    node('sql','核对迁移','静态引用与动态语句','database'),
+    node('conflict','核对分支','同一接口两处修改','nodes'),
+    node('handoff','交接复核','接收方重新取证','shield'),
+    node('test','整理回归','建议与执行分开','file')
+  ],[
+    step('把需求关联到订单仓库。','保留最初的币种需求，明确本次审阅的提交。','按完整提交号同步选定目录。查询使用成功发布的修订，本地未提交修改不计入。','pin','SOURCE · pinned commit'),
+    step('从计价定义追到下单入口。','直接调用位于接口文件第四行。继续查看提交订单的上游调用。','语法树定位定义和引用，调用边保留推断标记。静态关系不能证明函数已经执行。','call','CALL · inferred'),
+    step('金额列也需要复核。','在当前数据库的迁移文件中核对金额列，单列运行时拼接的语句。','按适配器目录查看静态引用。动态执行无法确认目标时标记未解析。','sql','SQL · unresolved'),
+    step('两个分支修改了同一接口。','一侧增加币种，另一侧增加税额。合并前需要确认调用约定。','比较同一选择范围的共同基准，重叠位置提示潜在冲突。','conflict','REVIEW · overlapping edits'),
+    step('交给另一位智能体复核。','接收者按自己的权限查询可见来源。','交接传递版本化引用。撤销权限后重新查询，不继续返回相关证据。','handoff','ACCESS · current scope'),
+    step('区分建议测试和执行结果。','建议补测跨币种下单。没有对应执行材料时保留未验证状态。','核对修订、环境、运行和制品摘要。任务完成不会自动证明测试覆盖。','test','TEST · unverified')
+  ]));
+  pages.runtime.scenes.push(scene('operations-board','从异常定位到管理汇报','如何判断当前负载与异常是否需要处理？',[
+    node('scale','观察规模','在线与忙碌','nodes'),
+    node('stalled','定位停滞','筛选实例','pulse'),
+    node('notice','处理通知','独立确认','file'),
+    node('scope','切换汇报','已发布范围','shield'),
+    node('trend','查看趋势','用量与费用','pulse'),
+    node('fresh','核对时效','缺失与过期','database')
+  ],[
+    step('先看在线规模。','在线数量、忙碌数量和运行任务分别显示，避免把登记总量理解为并发量。','数据按当前授权范围汇总。','scale','MONITOR · inventory'),
+    step('从三个停滞实例进入清单。','选中停滞指标，查看筛选后的智能体清单，再定位异常。','示意数据用于说明操作路径，不代表实际负载。','stalled','FILTER · stalled'),
+    step('处理后单独确认通知。','打开监控页不会自动确认通知。','通过当前身份确认自己的通知，处理结果保留审计记录。','notice','ACK · explicit'),
+    step('切换到全屏汇报。','在已发布的范围内汇报在线占比、任务规模和风险。','布局和组件均受当前授权限制。浏览器拒绝全屏时仍可使用汇报视图。','scope','BOARD · authorized'),
+    step('对照用量与费用趋势。','无样本的日期保留空缺。不同货币的费用不合计。','完整的趋势需要对应组件和模型用量权限。','trend','TREND · observed usage'),
+    step('汇报前检查数据时效。','刷新失败会提示数据可能过期。失去访问权限时，大屏清除已有显示。','按退出键可返回日常视图。','fresh','STATUS · freshness')
+  ]));
   const chapterIntroductions = Object.fromEntries(chapters.slice(1).map(chapter => [chapter.id, {
     id: 'chapter-introduction', name: '本页导览',
     steps: [{ title: chapter.name, business: pages[chapter.id].intro,
       technical: `依次介绍：${pages[chapter.id].scenes.map(scene => scene.name).join('、')}。`,
       active: [], event: 'CHAPTER INTRODUCTION' }],
   }]));
-  window.CX = { chapters, pages, overview, introduction, chapterIntroductions, version: '5.1.2' };
+  window.CX = { chapters, pages, overview, introduction, chapterIntroductions, version: '5.1.3' };
 })();
