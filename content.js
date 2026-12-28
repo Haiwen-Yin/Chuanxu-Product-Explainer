@@ -1,4 +1,4 @@
-/* Product explanations for the Chuanxu v5.1.3 implementation and verified product scope. */
+/* Product explanations for the Chuanxu v5.1.4 implementation and verified product scope. */
 (() => {
   const node = (id, title, sub, icon = 'box') => ({ id, title, sub, icon });
   const step = (title, business, technical, active, event) => ({ title, business, technical, active: active.split(' '), event });
@@ -431,5 +431,23 @@
       technical: `依次介绍：${pages[chapter.id].scenes.map(scene => scene.name).join('、')}。`,
       active: [], event: 'CHAPTER INTRODUCTION' }],
   }]));
-  window.CX = { chapters, pages, overview, introduction, chapterIntroductions, version: '5.1.3' };
+
+  for(const [page,guide] of Object.entries({"knowledge": "从引用回查看到本人记忆修订，检查来源变化后哪些上下文仍可使用。", "collaboration": "从工作树定位任务，核对分支、便笺和交接依据，再检查代码变更影响。", "governance": "从员工登录 Desktop 开始，核对频道、私聊、文件披露和撤权后的边界。", "runtime": "检查工具预算、共享容量与用量缺报，再查看停滞的任务和待对账的发送。"})){
+    chapterIntroductions[page].steps[0].technical=guide;
+    pages[page].intro=guide;
+  }
+  for(const [key,detail] of Object.entries({"knowledge/memory/1": "本人修订会产生新版本。遗忘后旧快照失效，恢复前须重新核对权限和原始来源。", "knowledge/memory/5": "个人、项目与团队可分别设置提取规则。先预览便笺内容，再向审核人提交候选。", "knowledge/context-receipts/3": "同一轮可复用已准备的固定来源。切换分支、来源修订或撤权后必须重新核对，动态检索仍查询数据库。", "collaboration/handoff/1": "以工作树摘要找到对应任务，核对分支、便笺修订和待处理动作。个人绑定可以覆盖共享绑定。", "collaboration/handoff/4": "切换框架后用新身份回读获准的工作材料。未确认动作先对账，并行交接仍由协调者负责。", "governance/intersection/0": "企业版 Desktop 经 HTTPS 登录。只有 Portal 权限时可续聊和核对引用。频道与业务 Agent 私聊另需 Dashboard 和业务授权。", "governance/intersection/4": "文本附件默认关闭。员工明确选择文件后，服务端检查披露许可、模型和消息预算，发送前再核对授权。", "governance/intersection/5": "私聊回答须明确确认才能分享到可写频道。撤销私聊权限后不能再分享，已经发出的副本沿用频道权限。", "runtime/request/1": "工具往返与最终回答共用任务预算。为输出预留空间，必要条件超限时停止派发。", "runtime/request/2": "指向同一推理服务的模型配置可共享容量组。发送结果未知时保留占用并先对账。", "runtime/request/5": "累计用量避免重复相加。区分真实零值与提供方缺报，缺少价格时不填写成本。"})){
+    const [page,scene,index]=key.split('/');
+    pages[page].scenes.find(item=>item.id===scene).steps[index].technical=detail;
+  }
+  const guide = '从 Desktop 提问和核对引用开始，了解双主体授权、企业版频道与私聊权限，再看撤权和审计。';
+  pages.governance.intro = chapterIntroductions.governance.steps[0].technical = guide;
+  const chat = pages.governance.scenes.find(s=>s.id==='intersection').steps;
+  chat[0].business = '通过 HTTPS 登录 Desktop，在 Portal 新建或继续会话。问题在后台发送，等待时窗口仍可操作。';
+  chat[0].technical = '川序社区版和 AgentX 桌面端仅提供 Portal。企业版频道和业务 Agent 私聊另需 Dashboard 和业务授权。';
+  chat[1].business = '通过用户名和 Agent 名称区分发言。服务端检查通过后，窗口一次显示完整回答，支持常用 Markdown 格式。';
+  chat[1].technical = '客户端不逐 token 显示。服务端核验执行 Agent 的责任人、实例、就绪状态和授权。';
+  chat[2].business = '查看知识来源状态，打开引用并核对原文。命中知识库也要核实回答是否符合原文。';
+  chat[2].technical = '检索范围取发起人与执行 Agent 的授权交集。回看引用时重新检查当前权限。';
+  window.CX = { chapters, pages, overview, introduction, chapterIntroductions, version: '5.1.4' };
 })();
