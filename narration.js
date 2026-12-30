@@ -1,12 +1,12 @@
 window.CXNarration = {
   "schema": "chuanxu-prerecorded-narration/v1",
-  "product_version": "5.1.4",
+  "product_version": "5.1.5",
   "language": "zh-CN",
   "voice": "Mandarin · retained audio and espeak-ng",
-  "generated_at": "2026-12-28T05:00:42.096842+00:00",
+  "generated_at": "2026-12-29T14:58:12.444485+00:00",
   "gap_seconds": 0.3,
-  "script_sha256": "e0bfe01ea8b30b7aa3eaf716bbb82881831cf95f620c4d13282df7e4ed9a41f4",
-  "content_file_sha256": "6d71ea313ad6bb5f49b7f86066497d07bbebdeb62c4c2df2c4b6673f73481896",
+  "script_sha256": "17a9429589d894ab1ee7e695090b9fa6614b5f8a2870cf030da601955d21d502",
+  "content_file_sha256": "7dc9f33f6a1e4bbcd2aef98359fec1414768666d5ef8d38465a3e14adbc13437",
   "entries": {
     "index/introduction/0": {
       "text": "川序是以数据库为权威状态源的企业智能体基础设施。它连接身份、知识、任务、协作和执行证据，让团队能够核对谁在负责、依据是什么、工作到了哪一步。接下来，我们从一次工作的流转，了解川序如何运行。",
@@ -62,7 +62,7 @@ window.CXNarration = {
       "src": "assets/narration/knowledge-chapter-introduction-01.mp3",
       "duration": 19.704,
       "sha256": "543ce10ac14d221b84ea6f97a510bbbcca3ef7b6c32d976d7e7cee2f11dd68bd",
-      "content_sha256": "7f04891576e77948f225f44687ec9d254364bfcc2bd76c87d38f09fa2b98a84e"
+      "content_sha256": "9340f1f01f5c997c00dade1b92e0a560ab7e8f561a122435449e1d554ce5fbd1"
     },
     "knowledge/retrieval/0": {
       "text": "先看知识检索。面对部署问题，先明确产品、版本和适用时间，避免用旧说明回答新问题。",
@@ -244,7 +244,7 @@ window.CXNarration = {
       "src": "assets/narration/knowledge-memory-02.mp3",
       "duration": 7.992,
       "sha256": "965226c98bf1022d6e730124179f2a84cf35df5a5004adb269074c055217aed7",
-      "content_sha256": "666b3b81e786a54a47d590c949017470c9e7b186a4d706c9d5d45056e6b533c7"
+      "content_sha256": "f462623ba7d3262a144622da0dfa42ef9d35f331eae28609156b3910a489b003"
     },
     "knowledge/memory/2": {
       "text": "出现冲突时保留双方来源和适用条件，不能静默覆盖。较晚入库，不代表事实一定更新。",
@@ -272,7 +272,7 @@ window.CXNarration = {
       "src": "assets/narration/knowledge-memory-06.mp3",
       "duration": 10.632,
       "sha256": "cb6e86bd92dd0a65cd5b0eedad9cbbe4bd2fde198d9a66d16eef8b869b7c02d5",
-      "content_sha256": "f609f03e439353881e698a1dc6fdd683c85ca8d5cc7e185ad6e0010c46a41ea6"
+      "content_sha256": "62c9d8000d6cca287b49b5ffca7a664e5bd72d02e9e50051b17d8c612dcf4b2a"
     },
     "knowledge/private-memory/0": {
       "text": "Agent 不加入频道，也能保存自己的私有工作记忆。前提是完成注册与激活，并使用当前有效的实例、凭据和安全域。频道成员关系不是这条记忆接口的前置条件。",
@@ -426,7 +426,7 @@ window.CXNarration = {
       "src": "assets/narration/knowledge-context-receipts-04.mp3",
       "duration": 14.688,
       "sha256": "5753264eefee6b88a9fa5ae5a2625ad0f5d83a997cc2c54d5f4749cb00740697",
-      "content_sha256": "9145e119e44586fdd2a97759576aeec43d613215473e2c90dcd1f081e28ee26a"
+      "content_sha256": "4d15be09b84d868195dc814cd99c60ddafab75d0ef72b26a1f65349a7bdc399b"
     },
     "knowledge/context-receipts/4": {
       "text": "准备完成，不代表已经发送。预览与模型派发分别记录。准备结果还要通过最终传输、共享容量和执行权检查，才进入实际请求。",
@@ -489,7 +489,7 @@ window.CXNarration = {
       "src": "assets/narration/v513-collaboration-chapter-introduction-0.wav",
       "duration": 15.501,
       "sha256": "010a30a60da1b047a553e40ffd59a502a5337bbf5a9a73827193f3ce38224417",
-      "content_sha256": "bade0c85e2f9e997967054c6f07a72bcb07369307452468b026c2ce161df6362"
+      "content_sha256": "fd84f4798ec150ac2a754b8b22689a6869989467ee592d3f091d54ed10c9297e"
     },
     "collaboration/handoff/0": {
       "text": "协作从明确工作开始。工作对象记录目标、责任和验收条件，具体任务承载执行步骤。",
@@ -503,7 +503,7 @@ window.CXNarration = {
       "src": "assets/narration/collaboration-handoff-02.mp3",
       "duration": 8.016,
       "sha256": "9ea900826945b056e96485ec1f98c7122615fe4a96873512ee2eecbdc190c963",
-      "content_sha256": "55be80fba2a0b45a0643dff0a664227b8420ee33079e08fc645f81c21ecd38b1"
+      "content_sha256": "814d1e7c45ef0542e17c9b45865d22ac2120325b2e806737fd6e482aaeebfcb0"
     },
     "collaboration/handoff/2": {
       "text": "发出交接提议时，说明下一步、所需上下文和预期版本。发出提议，还不等于责任已经转移。",
@@ -524,7 +524,7 @@ window.CXNarration = {
       "src": "assets/narration/collaboration-handoff-05.mp3",
       "duration": 9.528,
       "sha256": "0ea6089077e5b7dcd5668bd935ac0b1848ce38cd6347ddf96c14d389ee6b9ee6",
-      "content_sha256": "e609c2d1c84293c6d404d55e8544b5a6f754518b9c3a78ef29f1919caa5bae77"
+      "content_sha256": "df8ce0618f94be28c1fab6384b3a874ae052edc084e506a096ef7d698b9285a8"
     },
     "collaboration/handoff/5": {
       "text": "交付时留下执行回执和实际测试，再按约定标准验收。生成一段总结，不能代替完成证据。",
@@ -706,14 +706,14 @@ window.CXNarration = {
       "src": "assets/narration/v512-governance-chapter-introduction-0.wav",
       "duration": 15.1043,
       "sha256": "1e7b53a7db81ba50623d0e364fce422f3f939e357bdbbfac2b33674b59243fdd",
-      "content_sha256": "6bb4777542b5f01661960561d4c8d6bc9802428cb5b33b0dd613f76b128c6089"
+      "content_sha256": "22506feed807c7f22168710c54ce9cc1c9e0f6b1d72096f509e4d0702b71ff0f"
     },
     "governance/intersection/0": {
       "text": "先确认谁在提问。登录桌面端，在门户新建或继续会话。发送在后台进行，窗口仍可操作。社区版只提供门户，企业版频道和私聊还需要额外授权。",
       "src": "assets/narration/governance-intersection-01.wav",
       "duration": 20.2613,
       "sha256": "79e3276f4bc729167a986106481ef13048693149e9a4a62b392fa7ea945c1eac",
-      "content_sha256": "a5f4f46fb06a8abeaa6a20481016ef3417628a9212835e985014b5a1a0e4dc59"
+      "content_sha256": "f52a1c151fb07f8fe96a1d59976648b0468ee179c1b43bbc0b2da44eb8c45774"
     },
     "governance/intersection/1": {
       "text": "再看谁在回答。用户和智能体的名字分别显示。服务端检查通过后，窗口一次显示完整回答，支持常用的Markdown格式。",
@@ -741,14 +741,14 @@ window.CXNarration = {
       "src": "assets/narration/governance-intersection-05.mp3",
       "duration": 9.12,
       "sha256": "61af24267a3714d1660f34b1420186edc481ac9b11218bcbd871ecd22570ed8d",
-      "content_sha256": "bf19144a909fb7287f70aeee7a59850183515c89cca0f8cd31d11451acec55fa"
+      "content_sha256": "aad35f4f0f1800d0098c7d4524750d53e2f874550bc8cbd777809a925d4eae56"
     },
     "governance/intersection/5": {
       "text": "本次允许留下本次依据。以后权限撤销，旧快照和旧令牌也不能恢复当前访问权。",
       "src": "assets/narration/governance-intersection-06.mp3",
       "duration": 9.048,
       "sha256": "fe4f4dfde37496f46938516997562e11758efbf1d403630b760c34b0a51a7f41",
-      "content_sha256": "7aab69ce7290d1cd6e964a5f490ddc9347c615e638fad6ba18f1c967b7c7e3be"
+      "content_sha256": "46c9c619a97ff34efa01c41d1022d467997c0c1b9b42c10347988288652d0b8c"
     },
     "governance/identity/0": {
       "text": "登记智能体时，先明确有效的人类主要责任人。身份登记与资源授权分别管理。",
@@ -923,7 +923,7 @@ window.CXNarration = {
       "src": "assets/narration/v513-runtime-chapter-introduction-0.wav",
       "duration": 13.784,
       "sha256": "8eb7eadb1bb12ac9ebfe386886b836e1d8c96d9a83be9619bbb08a142fbdac83",
-      "content_sha256": "2a4d1c84e1e5b2a8ef533484f58d52fb633718b3f7cc713731573e1317a28c45"
+      "content_sha256": "52127f7c65113001b1ce9c4e894733d25734b45bf6190e27ba196eb5d4be015a"
     },
     "runtime/request/0": {
       "text": "模型调用从经过核验的配置开始。流式、结构化和工具能力，要依据实际探测，不能只看模型名称。",
@@ -937,14 +937,14 @@ window.CXNarration = {
       "src": "assets/narration/runtime-request-02.mp3",
       "duration": 9.528,
       "sha256": "0c6a5232dd0141e6f0a4110dfca9651f1c32c7d9ab4615a4cae51ba8959d6735",
-      "content_sha256": "75857e29edc02b509863c81357cacd8664b48f1521148e0a84cfa2c121bfc402"
+      "content_sha256": "44f7661d15f1270940b2b49324cade399092bea72a1747f35ad8ce5114ddacbe"
     },
     "runtime/request/2": {
       "text": "共享模型资源需要共同的容量权威协调。各自独立加锁，并不会自动形成全局队列。",
       "src": "assets/narration/runtime-request-03.mp3",
       "duration": 8.808,
       "sha256": "c372b57758c2597a78e2d25cdc5c67d3fe8e4e971ad8e8c395a18776992727c6",
-      "content_sha256": "9ed0bf5f04be74f0ad82427038810fdb55cc68fbeea28f46b3ea3178d4943b6b"
+      "content_sha256": "ccb838378c650bb3ea150715d81776655194b1555998a5f79db435a8c464541a"
     },
     "runtime/request/3": {
       "text": "真正发出之前，再核对来源、原凭证、请求摘要和执行权。业务授权与容量授权分别生效。",
@@ -965,7 +965,7 @@ window.CXNarration = {
       "src": "assets/narration/runtime-request-06.mp3",
       "duration": 18.456,
       "sha256": "ffd6f7ac535a4e637b5c5cbb5fdf755e4feee7f485a72ddf69843ac97db7b7b1",
-      "content_sha256": "e7d8d7691ab9e1453c415432b9621a2dcd5fa911e2fdc9c4aa81c3125810b838"
+      "content_sha256": "3daa44a601d6c6fe3ba420b5e37b25becc1711a0c10dd41a5016c3c8bdeeba98"
     },
     "runtime/unknown/0": {
       "text": "请求发出后，关联具体的运行尝试和原始授权。后续恢复，从这条实际请求开始核对。",

@@ -1,5 +1,5 @@
 {
-  "product_version": "5.1.4",
+  "product_version": "5.1.5",
   "voice": "Mandarin · retained audio and espeak-ng",
   "rate": "155 wpm",
   "gap_seconds": 0.3,
@@ -290,5 +290,5 @@
       "建议补测跨币种下单。没有对应执行材料时保留未验证状态。"
     ]
   },
-  "audio_note": "Four governance clips updated with offline Mandarin synthesis. Other clips retained."
+  "audio_note": "Original Mandarin recordings retained. Technical details appear on screen."
 }

@@ -1,4 +1,4 @@
-/* Product explanations for the Chuanxu v5.1.4 implementation and verified product scope. */
+/* Product explanations for the Chuanxu v5.1.5 implementation and verified product scope. */
 (() => {
   const node = (id, title, sub, icon = 'box') => ({ id, title, sub, icon });
   const step = (title, business, technical, active, event) => ({ title, business, technical, active: active.split(' '), event });
@@ -449,5 +449,14 @@
   chat[1].technical = '客户端不逐 token 显示。服务端核验执行 Agent 的责任人、实例、就绪状态和授权。';
   chat[2].business = '查看知识来源状态，打开引用并核对原文。命中知识库也要核实回答是否符合原文。';
   chat[2].technical = '检索范围取发起人与执行 Agent 的授权交集。回看引用时重新检查当前权限。';
-  window.CX = { chapters, pages, overview, introduction, chapterIntroductions, version: '5.1.4' };
+
+  for(const [page,guide] of Object.entries({"knowledge": "看看一条记忆被哪些工作引用，修订和遗忘会怎样影响下一次检索。", "collaboration": "接手同事的任务，核对最初要求、当前版本、检查点与验收条件。", "governance": "从员工桌面进入工作区，检查不同角色可以查看和操作的内容。", "runtime": "从执行记录找到阻塞原因，核对恢复请求和模型实际报告的用量。"})){
+    chapterIntroductions[page].steps[0].technical=guide;
+    pages[page].intro=guide;
+  }
+  for(const [key,detail] of Object.entries({"knowledge/memory/1": "修订或遗忘前，查看两跳内获准读取的关联记忆与相关工作。页面只展示有限数量的结果。", "knowledge/memory/5": "影响范围发生变化时先重新核对。遗忘后停止常规召回，恢复仍需检查来源与权限。", "knowledge/context-receipts/3": "同轮、同分支复用固定来源前，再次核对授权和版本。来源失效后不得继续读取旧内容。", "collaboration/handoff/1": "对照首版与当前目标、约束和验收条件。接手方以当前版本为准，首版用于回溯。", "collaboration/handoff/4": "核对交接依据、风险与下一步。逐项检查验收条件，再确认工作结果。", "governance/intersection/0": "Dashboard 按当前角色展示入口。Desktop 通过 HTTPS 进入 Portal，企业版频道和私聊需另行授权。", "governance/intersection/4": "审批前打开申请详情，核对资源、动作和申请人。提交时填写原因，服务端重新验证权限。", "governance/intersection/5": "桌面发送结果未知时保留草稿。先查看历史，确认未送达后再决定是否重发。", "runtime/request/1": "先核对工作目标和必须保留的来源。预算无法容纳必要内容时，停止派发。", "runtime/request/2": "在执行时间线查看检查点和恢复请求。未确认的执行先核对结果，不能直接判定失败。", "runtime/request/5": "按请求查看输入、输出和总用量。区分真实零值、推算合计和提供方缺报。"})){
+    const [page,scene,index]=key.split('/');
+    pages[page].scenes.find(item=>item.id===scene).steps[index].technical=detail;
+  }
+  window.CX = { chapters, pages, overview, introduction, chapterIntroductions, version: '5.1.5' };
 })();

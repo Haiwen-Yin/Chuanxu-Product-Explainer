@@ -31,7 +31,7 @@
       board.append(main, board.querySelector('.hero-controls'));
       board.querySelector('.hero-board-footer').remove();
       document.querySelector('.hero-board-head').innerHTML = `<div class="tour-opening-brand"><img src="assets/chuanxu-logo-zh.svg" alt="川序 Chuanxu" width="126" height="43"><span>产品交互图解 · v${window.CX.version}</span></div><span class="stage-status"><i class="status-dot"></i>一次工作的流转</span>`;
-      document.getElementById('app').insertAdjacentHTML('beforeend', `<section class="tour-introduction" hidden aria-labelledby="tour-intro-title"><div class="tour-intro-card"><div class="tour-intro-header"><div class="tour-opening-brand"><img src="assets/chuanxu-logo-zh.svg" alt="川序 Chuanxu" width="126" height="43"><span>产品交互图解 · v${window.CX.version}</span></div><span class="stage-status">认识川序</span></div><div class="tour-intro-content"><div class="eyebrow">MEET CHUANXU / 认识川序</div><h1 class="tour-intro-title" id="tour-intro-title">让智能体运行<br><em>有序、可信。</em></h1><div class="tour-intro-statements"><section><h2>川序是什么</h2><p class="business-copy"></p></section><section><h2>让团队看清工作</h2><p class="technical-copy"></p></section></div><div class="tour-intro-topics"><span>身份与责任</span><span>知识与依据</span><span>任务与协作</span><span>执行与证据</span></div><p class="tour-intro-next">接下来，从一次工作的流转开始。${icon('arrow')}</p></div></div></section>`);
+      document.getElementById('app').insertAdjacentHTML('beforeend', `<section class="tour-introduction" hidden aria-labelledby="tour-intro-title"><div class="tour-intro-card"><div class="tour-intro-header"><div class="tour-opening-brand"><img src="assets/chuanxu-logo-zh.svg" alt="川序 Chuanxu" width="126" height="43"><span>产品交互图解 · v${window.CX.version}</span></div><span class="stage-status">认识川序</span></div><div class="tour-intro-content"><div class="eyebrow">认识川序</div><h1 class="tour-intro-title" id="tour-intro-title">让智能体运行<br><em>有序、可信。</em></h1><div class="tour-intro-statements"><section><h2>川序是什么</h2><p class="business-copy"></p></section><section><h2>让团队看清工作</h2><p class="technical-copy"></p></section></div><div class="tour-intro-topics"><span>身份与责任</span><span>知识与依据</span><span>任务与协作</span><span>执行与证据</span></div><p class="tour-intro-next">接下来，从一次工作的流转开始。${icon('arrow')}</p></div></div></section>`);
       document.querySelector('.tour-introduction .business-copy').textContent = introduction.steps[0].business;
       document.querySelector('.tour-introduction .technical-copy').textContent = introduction.steps[0].technical;
     } else {
@@ -56,8 +56,8 @@
           document.body.classList.toggle('tour-chapter-intro-stage', chapterIntro);
           document.querySelector('.event-receipt').hidden = chapterIntro;
           const labels = document.querySelectorAll('.explanation-label');
-          labels[0].innerHTML = chapterIntro ? '本页讲什么<span>CHAPTER</span>' : '看功能<span>FUNCTION</span>';
-          labels[1].innerHTML = chapterIntro ? '接下来看什么<span>UP NEXT</span>' : '看实现<span>IMPLEMENTATION</span>';
+          labels[0].innerHTML = chapterIntro ? '本页讲什么<span>章节概览</span>' : '看功能<span>功能说明</span>';
+          labels[1].innerHTML = chapterIntro ? '接下来看什么<span>后续内容</span>' : '看实现<span>实现方式</span>';
           if (chapterIntro) {
             const step = chapterIntroductions[pageId].steps[0];
             document.querySelector('.scene-description').textContent = `${chapters.find(c => c.id === pageId).name} · 本页导览`;
@@ -109,7 +109,7 @@
   document.body.insertAdjacentHTML('beforeend', `
     <dialog class="tour-settings" aria-labelledby="tour-settings-title">
       <form class="tour-settings-form">
-        <div class="eyebrow">GLOBAL PRODUCT TOUR</div><h2 id="tour-settings-title">让川序，完整演示一遍。</h2>
+        <div class="eyebrow">全程导览</div><h2 id="tour-settings-title">让川序，完整演示一遍。</h2>
         <p>先认识川序，再从产品总览进入六个主题。每个主题先听本页导览，再看分步讲解，共 ${playlist.length} 个讲解片段，播完循环；演示在当前窗口播放，可通过底栏按钮进入全屏。</p>
         <div class="tour-voice-settings"><label for="tour-settings-rate">讲解速度</label><select id="tour-settings-rate" class="tour-rate-select" data-voice-rate>${rateOptions}</select></div>
         <div class="tour-sound-settings"><label><input type="checkbox" data-sound-enabled>播放轻柔背景音</label><label>音量 <input type="range" min="0" max="100" value="22" data-sound-volume aria-label="演示背景音量"></label></div>
