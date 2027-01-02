@@ -1,4 +1,4 @@
-/* Product explanations for the Chuanxu v5.1.5 implementation and verified product scope. */
+/* Product explanations for the Chuanxu v5.1.6 implementation and verified product scope. */
 (() => {
   const node = (id, title, sub, icon = 'box') => ({ id, title, sub, icon });
   const step = (title, business, technical, active, event) => ({ title, business, technical, active: active.split(' '), event });
@@ -443,10 +443,10 @@
   const guide = '从 Desktop 提问和核对引用开始，了解双主体授权、企业版频道与私聊权限，再看撤权和审计。';
   pages.governance.intro = chapterIntroductions.governance.steps[0].technical = guide;
   const chat = pages.governance.scenes.find(s=>s.id==='intersection').steps;
-  chat[0].business = '通过 HTTPS 登录 Desktop，在 Portal 新建或继续会话。问题在后台发送，等待时窗口仍可操作。';
+  chat[0].business = '通过 HTTPS 登录 Desktop，在 Portal 新建或继续会话。按回车发送，问题随即出现在对话里。';
   chat[0].technical = '川序社区版和 AgentX 桌面端仅提供 Portal。企业版频道和业务 Agent 私聊另需 Dashboard 和业务授权。';
-  chat[1].business = '通过用户名和 Agent 名称区分发言。服务端检查通过后，窗口一次显示完整回答，支持常用 Markdown 格式。';
-  chat[1].technical = '客户端不逐 token 显示。服务端核验执行 Agent 的责任人、实例、就绪状态和授权。';
+  chat[1].business = '通过用户名和 Agent 名称区分发言。服务端检查通过后，窗口分段显示回答，支持常用 Markdown 格式。';
+  chat[1].technical = '分段显示已通过检查的内容。模型生成期间仍可能需要等待。服务端核验执行 Agent 的责任人、实例、就绪状态和授权。';
   chat[2].business = '查看知识来源状态，打开引用并核对原文。命中知识库也要核实回答是否符合原文。';
   chat[2].technical = '检索范围取发起人与执行 Agent 的授权交集。回看引用时重新检查当前权限。';
 
@@ -458,5 +458,14 @@
     const [page,scene,index]=key.split('/');
     pages[page].scenes.find(item=>item.id===scene).steps[index].technical=detail;
   }
-  window.CX = { chapters, pages, overview, introduction, chapterIntroductions, version: '5.1.5' };
+
+  for(const [page,guide] of Object.entries({"collaboration": "从原始需求跟到交接记录，按最新批准的要求逐项核对交付证据。", "governance": "从桌面登录开始，核实站点身份，再看角色权限如何影响引用和协作。", "runtime": "跟随一次模型请求，核对预算、超时和恢复记录。管理员可以分项检查依赖状态。", "architecture": "核对数据库身份、迁移记录和恢复准备，再检查安装或升级后的 HTTPS 站点。"})){
+    chapterIntroductions[page].steps[0].technical=guide;
+    pages[page].intro=guide;
+  }
+  for(const [key,detail] of Object.entries({"collaboration/handoff/4": "逐项核对当前验收条件和证据。要求有变更时重新检查，需人工判断的项目留给审核人。", "governance/intersection/0": "首次连接自签名站点前，向管理员核实证书指纹。指纹不符时停止登录，核实是否换证。", "runtime/request/1": "预算要容纳必须保留的来源和工具定义。必要内容超限时停止派发。", "runtime/unknown/1": "流式响应断开后，先核对原请求的执行结果。结果未知时不要直接重发。", "architecture/upgrade/3": "备份配置、密钥与站点证书。在隔离副本恢复后，核对迁移记录、访问权限和业务读写。", "architecture/upgrade/4": "新装和升级默认使用 HTTPS。保留有效证书或明确配置的 HTTPS 反向代理，核对证书有效期和就绪状态。"})){
+    const [page,scene,index]=key.split('/');
+    pages[page].scenes.find(item=>item.id===scene).steps[index].technical=detail;
+  }
+  window.CX = { chapters, pages, overview, introduction, chapterIntroductions, version: '5.1.6' };
 })();

@@ -1,5 +1,5 @@
 {
-  "product_version": "5.1.5",
+  "product_version": "5.1.6",
   "voice": "Mandarin · retained audio and espeak-ng",
   "rate": "155 wpm",
   "gap_seconds": 0.3,
@@ -170,8 +170,8 @@
       "提交将结果检查点和合并证据写在一起，重复提交复用原结果。没有已登记外部回执时，业务结果仍是未观测。"
     ],
     "governance/intersection": [
-      "先确认谁在提问。登录桌面端，在门户新建或继续会话。发送在后台进行，窗口仍可操作。社区版只提供门户，企业版频道和私聊还需要额外授权。",
-      "再看谁在回答。用户和智能体的名字分别显示。服务端检查通过后，窗口一次显示完整回答，支持常用的Markdown格式。",
+      "通过 HTTPS 登录 桌面客户端，在 员工门户 新建或继续会话。按回车发送，问题随即出现在对话里。",
+      "通过用户名和 智能体 名称区分发言。服务端检查通过后，窗口分段显示回答，支持常用 Markdown 格式。",
       "查看知识来源状态，再打开引用核对原文。只有用户和智能体都有权使用的资料才能参与检索。回看引用时还要重新检查权限。",
       "还要满足资料本身的密级、安全域、版本和适用时间。加入频道，不代表能读取所有成员的资料。",
       "能够读取，也不代表能交给任意模型。派发前，还要检查模型是否获准接收这类来源。",
@@ -290,5 +290,5 @@
       "建议补测跨币种下单。没有对应执行材料时保留未验证状态。"
     ]
   },
-  "audio_note": "Original Mandarin recordings retained. Technical details appear on screen."
+  "audio_note": "Two Desktop clips regenerated with offline Mandarin synthesis. No human listening review."
 }

@@ -1,12 +1,12 @@
 window.CXNarration = {
   "schema": "chuanxu-prerecorded-narration/v1",
-  "product_version": "5.1.5",
+  "product_version": "5.1.6",
   "language": "zh-CN",
   "voice": "Mandarin · retained audio and espeak-ng",
-  "generated_at": "2026-12-29T14:58:12.444485+00:00",
+  "generated_at": "2027-01-01T12:57:56.863656+00:00",
   "gap_seconds": 0.3,
-  "script_sha256": "17a9429589d894ab1ee7e695090b9fa6614b5f8a2870cf030da601955d21d502",
-  "content_file_sha256": "7dc9f33f6a1e4bbcd2aef98359fec1414768666d5ef8d38465a3e14adbc13437",
+  "script_sha256": "4663d46810cdea97e993d2189a2554d231431e24200b3766d0317b9996d12b30",
+  "content_file_sha256": "a235b15d7d23ca9b2fb75528fffc5332b468107ecf86f2e8925fa7be9d67d948",
   "entries": {
     "index/introduction/0": {
       "text": "川序是以数据库为权威状态源的企业智能体基础设施。它连接身份、知识、任务、协作和执行证据，让团队能够核对谁在负责、依据是什么、工作到了哪一步。接下来，我们从一次工作的流转，了解川序如何运行。",
@@ -489,7 +489,7 @@ window.CXNarration = {
       "src": "assets/narration/v513-collaboration-chapter-introduction-0.wav",
       "duration": 15.501,
       "sha256": "010a30a60da1b047a553e40ffd59a502a5337bbf5a9a73827193f3ce38224417",
-      "content_sha256": "fd84f4798ec150ac2a754b8b22689a6869989467ee592d3f091d54ed10c9297e"
+      "content_sha256": "a45e969920ba7a6ce1dbc17bcc2db4bfcc2adea0d285b2e18347efc11b4e1608"
     },
     "collaboration/handoff/0": {
       "text": "协作从明确工作开始。工作对象记录目标、责任和验收条件，具体任务承载执行步骤。",
@@ -524,7 +524,7 @@ window.CXNarration = {
       "src": "assets/narration/collaboration-handoff-05.mp3",
       "duration": 9.528,
       "sha256": "0ea6089077e5b7dcd5668bd935ac0b1848ce38cd6347ddf96c14d389ee6b9ee6",
-      "content_sha256": "df8ce0618f94be28c1fab6384b3a874ae052edc084e506a096ef7d698b9285a8"
+      "content_sha256": "81a5f55bb78fe41e840dadf418532fd8209abe43a1f4427eb17cd73b4c312581"
     },
     "collaboration/handoff/5": {
       "text": "交付时留下执行回执和实际测试，再按约定标准验收。生成一段总结，不能代替完成证据。",
@@ -706,21 +706,21 @@ window.CXNarration = {
       "src": "assets/narration/v512-governance-chapter-introduction-0.wav",
       "duration": 15.1043,
       "sha256": "1e7b53a7db81ba50623d0e364fce422f3f939e357bdbbfac2b33674b59243fdd",
-      "content_sha256": "22506feed807c7f22168710c54ce9cc1c9e0f6b1d72096f509e4d0702b71ff0f"
+      "content_sha256": "61133b9a1bd1d211b0f6d0c6393a923c0cfd1c6304bc9a095bd68f6f32bcc0be"
     },
     "governance/intersection/0": {
-      "text": "先确认谁在提问。登录桌面端，在门户新建或继续会话。发送在后台进行，窗口仍可操作。社区版只提供门户，企业版频道和私聊还需要额外授权。",
+      "text": "通过 HTTPS 登录 桌面客户端，在 员工门户 新建或继续会话。按回车发送，问题随即出现在对话里。",
       "src": "assets/narration/governance-intersection-01.wav",
-      "duration": 20.2613,
-      "sha256": "79e3276f4bc729167a986106481ef13048693149e9a4a62b392fa7ea945c1eac",
-      "content_sha256": "f52a1c151fb07f8fe96a1d59976648b0468ee179c1b43bbc0b2da44eb8c45774"
+      "duration": 13.449,
+      "sha256": "084e1cf45fceab8f51f1ecde004f60b3f350daad9c19018bb5277ff0e81fa63e",
+      "content_sha256": "11222fdfd875acfded18099a446af3c218922c010b13df17a7a8bb9dca08aa2b"
     },
     "governance/intersection/1": {
-      "text": "再看谁在回答。用户和智能体的名字分别显示。服务端检查通过后，窗口一次显示完整回答，支持常用的Markdown格式。",
+      "text": "通过用户名和 智能体 名称区分发言。服务端检查通过后，窗口分段显示回答，支持常用 Markdown 格式。",
       "src": "assets/narration/governance-intersection-02.wav",
-      "duration": 15.4191,
-      "sha256": "b0ad4fba28f66f9da3b7e185cd0bb843645d1bd5a6ae53a15a02b20f8167ae2a",
-      "content_sha256": "485ed0e278b567a548f4c965353fd3dcbba3d4212706d02a21b285d26036d02f"
+      "duration": 13.331,
+      "sha256": "32fdc184eff6e0c195c129caca9a323b7553ad8b9ccf943bc04c044f8a2886b2",
+      "content_sha256": "2551e1f30e1a9204de620fdc1a605acabb6030d946352f180f5ae6c92e73aa3a"
     },
     "governance/intersection/2": {
       "text": "查看知识来源状态，再打开引用核对原文。只有用户和智能体都有权使用的资料才能参与检索。回看引用时还要重新检查权限。",
@@ -923,7 +923,7 @@ window.CXNarration = {
       "src": "assets/narration/v513-runtime-chapter-introduction-0.wav",
       "duration": 13.784,
       "sha256": "8eb7eadb1bb12ac9ebfe386886b836e1d8c96d9a83be9619bbb08a142fbdac83",
-      "content_sha256": "52127f7c65113001b1ce9c4e894733d25734b45bf6190e27ba196eb5d4be015a"
+      "content_sha256": "2986b91b31f2fac8988891fd2cc04fb50659f59735171ea168758110ba43e38e"
     },
     "runtime/request/0": {
       "text": "模型调用从经过核验的配置开始。流式、结构化和工具能力，要依据实际探测，不能只看模型名称。",
@@ -937,7 +937,7 @@ window.CXNarration = {
       "src": "assets/narration/runtime-request-02.mp3",
       "duration": 9.528,
       "sha256": "0c6a5232dd0141e6f0a4110dfca9651f1c32c7d9ab4615a4cae51ba8959d6735",
-      "content_sha256": "44f7661d15f1270940b2b49324cade399092bea72a1747f35ad8ce5114ddacbe"
+      "content_sha256": "bc43275ad57091c97918cd57b4921109ddd33e9bea8c9ef49a4ebbfc7c3fe9b8"
     },
     "runtime/request/2": {
       "text": "共享模型资源需要共同的容量权威协调。各自独立加锁，并不会自动形成全局队列。",
@@ -979,7 +979,7 @@ window.CXNarration = {
       "src": "assets/narration/runtime-unknown-02.mp3",
       "duration": 9.624,
       "sha256": "540a2647cc706cb41cc481119c45096fad8c6be7ae81c40528c28965cec5cddb",
-      "content_sha256": "9fb16ce4dce3b3cee782e5a5fbc82c974adcbc14128494a8404a42cb7dd9696e"
+      "content_sha256": "7da2b80327f52f46d09ca0f9cb1abc9e71cbcc176f11f708659442d7032f6c9c"
     },
     "runtime/unknown/2": {
       "text": "无法确认结果，就明确记录为未知。不能直接当作失败重发，也不能当作成功交付。",
@@ -1189,7 +1189,7 @@ window.CXNarration = {
       "src": "assets/narration/architecture-chapter-introduction-01.mp3",
       "duration": 16.008,
       "sha256": "39e563e52f132a4331f97eff91d5586422df5251b6947b6e95a2047fe67ea90d",
-      "content_sha256": "14b127da241bdd1baffdf23cb344043b8c727f8b8830d1860d203faf81588a55"
+      "content_sha256": "80cd4397082112853640370d73315c020bc44c7cab8727847b38fedb64183c51"
     },
     "architecture/layers/0": {
       "text": "最后看整体架构。管理界面、使用入口和协议接口面向不同角色，共同复用服务端业务规则。",
@@ -1259,14 +1259,14 @@ window.CXNarration = {
       "src": "assets/narration/architecture-upgrade-04.mp3",
       "duration": 11.664,
       "sha256": "f4a50fd1bafc50217bf83fab0b9e78ba5b0cc28be63243cb82176bc8acd78c0a",
-      "content_sha256": "d934a8e477a35c49b81a2eecada38bb16dc2b47791677d3df84d288325018c5b"
+      "content_sha256": "ea431416cd63c6ff007cf50c091310a6a6c9080b1897323ca39fecbb3ff9f641"
     },
     "architecture/upgrade/4": {
       "text": "通过版本化迁移推进升级，保留已经应用的历史脚本和校验和。结构比较，不能代替真实升级验证。",
       "src": "assets/narration/architecture-upgrade-05.mp3",
       "duration": 10.44,
       "sha256": "15f0f04b7d30c2d15006f83e0b31d6d85aacdd7de57c1112830816c8e4f9aaa6",
-      "content_sha256": "e6266dcd6ddc50579bae9d833566a84c0741a29d8133bf4f7dd7ec648ae2b70a"
+      "content_sha256": "22339b966fb97434a4c676053d8333af59820b87992b02565d017055054f1abd"
     },
     "architecture/upgrade/5": {
       "text": "核对数据、约束、授权和应用入口后，再切换服务。川序的这轮演示到这里结束，稍后将从总览重新开始。",
@@ -1444,5 +1444,5 @@ window.CXNarration = {
       "content_sha256": "53932590a7e5ae07f2a7c8e897e1012ca446bc0a800458b72b8f9d8c1b73d577"
     }
   },
-  "audio_seconds": 2408.04
+  "audio_seconds": 2399.139
 };
